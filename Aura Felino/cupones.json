@@ -1,0 +1,50 @@
+[
+  {
+    "codigo": "SANVALENTIN",
+    "evento": "San Valentín",
+    "descuento": 20,
+    "activo": false
+  },
+  {
+    "codigo": "MUJERFELINA",
+    "evento": "Día de la Mujer",
+    "descuento": 25,
+    "activo": false
+  },
+  {
+    "codigo": "DIAMADRES",
+    "evento": "Día de las Madres",
+    "descuento": 30,
+    "activo": false
+  },
+  {
+    "codigo": "ANIVERSARIO",
+    "evento": "Aniversario Aura Felino",
+    "descuento": 20,
+    "activo": false
+  },
+  {
+    "codigo": "HOTFELINO",
+    "evento": "Oferta Flash / Día Especial",
+    "descuento": 30,
+    "activo": false
+  },
+  {
+    "codigo": "BUENFIN",
+    "evento": "Buen Fin",
+    "descuento": 28,
+    "activo": false
+  },
+  {
+    "codigo": "NAVIDADAF",
+    "evento": "Navidad Aura Felino",
+    "descuento": 25,
+    "activo": false
+  },
+  {
+    "codigo": "SORPRESAAF",
+    "evento": "Cupón Sorpresa",
+    "descuento": 22,
+    "activo": false
+  }
+]

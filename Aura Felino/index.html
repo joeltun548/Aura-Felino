@@ -1,0 +1,3301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Felino | Cosméticos, Skincare & Accesorios</title>
+  <link rel="icon" type="image/jpeg" href="Logo.jpeg" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente elegante: Playfair Display para títulos e Inter para textos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rosa: {
+              50: '#fdf6f7',
+              100: '#faebee',
+              200: '#f3d1d8',
+              300: '#e8aab8',
+              400: '#d87d92',
+              500: '#c45b74',
+            },
+            crema: {
+              50: '#fdfbf9',
+              100: '#f7f2ec',
+              200: '#ede3d6',
+            },
+            dorado: {
+              400: '#d4af37',
+              500: '#b89428',
+              600: '#9a7a1d',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fdfbf9;
+      color: #1f1f1f;
+    }
+    .font-serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+    /* Animación suave para el carrito lateral y modal */
+    .drawer-enter {
+      transform: translateX(0);
+    }
+    .drawer-exit {
+      transform: translateX(100%);
+    }
+    /* Personalización de la barra de desplazamiento */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f7f2ec;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #e8aab8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d87d92;
+    }
+    /* Ocultar barra de scroll en carrusel horizontal de categorías */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rosa-200 selection:text-neutral-900">
+
+  <!-- ==================== 1. BARRA SUPERIOR DE ANUNCIOS ==================== -->
+  <div id="announcement-bar" class="sticky top-0 z-50 bg-rosa-400 text-white text-[11px] sm:text-xs font-semibold tracking-wide text-center py-2 px-4 shadow-sm">
+    <span id="announcement-bar-text">Mayoreo a partir de $500 MXN ✦ Envíos a todo México</span>
+  </div>
+
+  <!-- ==================== 2. ENCABEZADO + BÚSQUEDA + BARRA DE CONFIANZA ==================== -->
+  <header class="sticky top-[32px] sm:top-[34px] z-40 bg-white/95 backdrop-blur-md border-b border-crema-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex flex-wrap md:flex-nowrap items-center justify-between gap-3">
+      <!-- Logo / Nombre de la tienda -->
+      <a href="#inicio" class="flex items-center gap-2.5 group shrink-0">
+        <img src="Logo.jpeg" alt="Aura Felino Logo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-dorado-400/50 shadow-sm group-hover:scale-105 transition-transform" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-rosa-100 border border-dorado-400/50 hidden items-center justify-center text-dorado-600 font-serif-title font-bold text-sm">
+          ✦
+        </span>
+        <span id="brand-name-header" class="font-serif-title text-lg sm:text-2xl font-semibold tracking-wide text-neutral-900 group-hover:text-rosa-500 transition-colors">
+          Aura Felino
+        </span>
+      </a>
+
+      <!-- Navegación desktop -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-neutral-600 shrink-0">
+        <a href="#inicio" class="hover:text-rosa-500 transition-colors">Inicio</a>
+        <a href="#categorias" class="hover:text-rosa-500 transition-colors">Categorías</a>
+        <a href="#catalogo" class="hover:text-rosa-500 transition-colors">Catálogo</a>
+        <a href="#como-comprar" class="hover:text-rosa-500 transition-colors">Cómo comprar</a>
+      </nav>
+
+      <!-- Barra de búsqueda redondeada en el encabezado -->
+      <div class="order-3 md:order-2 w-full md:flex-1 md:max-w-md relative">
+        <svg class="w-4 h-4 text-rosa-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+        <input
+          type="search"
+          id="header-search-input"
+          placeholder="¿Qué estás buscando?"
+          class="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-full border border-rosa-200 bg-rosa-50/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300 focus:border-rosa-300 transition"
+        />
+      </div>
+
+      <!-- Botón Carrito -->
+      <button
+        id="open-cart-btn"
+        type="button"
+        aria-label="Abrir carrito de compras"
+        class="order-2 md:order-3 relative shrink-0 flex items-center gap-2 bg-neutral-900 hover:bg-neutral-800 text-white px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-sm font-medium transition-all shadow-md active:scale-95"
+      >
+        <svg class="w-5 h-5 text-dorado-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span class="hidden sm:inline">Carrito</span>
+        <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold bg-rosa-400 text-white rounded-full">
+          0
+        </span>
+      </button>
+    </div>
+
+    <!-- Franja horizontal de confianza (2 columnas) -->
+    <div class="bg-crema-100/90 border-t border-crema-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 grid grid-cols-2 divide-x divide-crema-200 text-[11px] sm:text-xs font-medium text-neutral-700">
+        <div class="flex items-center justify-center gap-1.5 pr-2 truncate">
+          <svg class="w-3.5 h-3.5 text-rosa-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span class="truncate">Xocempich, Yucatán · C.P. 97666</span>
+        </div>
+        <div class="flex items-center justify-center gap-1.5 pl-2 truncate">
+          <svg class="w-3.5 h-3.5 text-dorado-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+          </svg>
+          <span class="truncate">Envíos a todo México</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 3. CARRUSEL DE BANNERS PRINCIPALES (HERO SLIDER) ==================== -->
+  <section id="inicio" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2">
+    <div id="hero-slider-wrapper" class="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-crema-200 shadow-md bg-rosa-50 select-none">
+      <!-- Track de diapositivas -->
+      <div id="hero-slider-track" class="flex transition-transform duration-500 ease-out touch-pan-y">
+        <!-- Se llena dinámicamente con JavaScript -->
+      </div>
+
+      <!-- Flechas desktop -->
+      <button
+        id="hero-prev-btn"
+        type="button"
+        aria-label="Banner anterior"
+        class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-neutral-800 items-center justify-center shadow-md border border-crema-200 transition active:scale-95"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <button
+        id="hero-next-btn"
+        type="button"
+        aria-label="Siguiente banner"
+        class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-neutral-800 items-center justify-center shadow-md border border-crema-200 transition active:scale-95"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      <!-- Puntos indicadores (pagination dots) -->
+      <div id="hero-slider-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
+        <!-- Se llena dinámicamente -->
+      </div>
+    </div>
+
+    <!-- Slogan sutil de la marca -->
+    <div class="text-center mt-3">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/90 border border-dorado-400/40 text-dorado-600 text-[11px] sm:text-xs font-semibold tracking-wider uppercase shadow-sm">
+        ✦ Donde la elegancia felina se convierte en tu estilo de vida
+      </span>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CARRUSEL HORIZONTAL DE CATEGORÍAS ==================== -->
+  <section id="categorias" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-2">
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-widest text-dorado-600">Explora por estilo</span>
+        <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-neutral-900">Categorías</h2>
+      </div>
+      <a href="#catalogo" class="text-xs sm:text-sm font-semibold text-rosa-500 hover:text-neutral-900 transition">
+        Ver todo →
+      </a>
+    </div>
+
+    <div id="featured-categories-carousel" class="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar pb-2 snap-x snap-mandatory">
+      <!-- Se llena dinámicamente con JavaScript -->
+    </div>
+  </section>
+
+  <!-- ==================== CATÁLOGO DE PRODUCTOS ==================== -->
+  <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-semibold uppercase tracking-widest text-dorado-600">Nuestra Colección</span>
+      <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-neutral-900 mt-1">
+        Favoritos de Temporada
+      </h2>
+      <p class="text-sm sm:text-base text-neutral-600 mt-2">
+        Elige tu tono ideal y agrégalo al carrito. Pedidos sujetos a disponibilidad.
+      </p>
+    </div>
+
+    <!-- Buscador de productos -->
+    <div class="max-w-md mx-auto mb-6">
+      <div class="relative">
+        <svg class="w-4 h-4 text-neutral-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Buscar producto, tono o categoría..."
+          class="w-full pl-11 pr-4 py-2.5 text-sm rounded-full border border-crema-200 bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300 focus:border-rosa-300 shadow-sm transition"
+        />
+      </div>
+    </div>
+
+    <!-- Filtros por categoría (se generan dinámicamente) -->
+    <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2 mb-10" role="tablist" aria-label="Filtrar por categoría">
+    </div>
+
+    <!-- Cuadrícula de productos -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      <!-- Se llena dinámicamente con JavaScript -->
+    </div>
+  </main>
+
+  <!-- ==================== SECCIÓN CÓMO COMPRAR ==================== -->
+  <section id="como-comprar" class="bg-white border-t border-crema-200 py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-semibold uppercase tracking-widest text-dorado-600">Fácil y Seguro</span>
+        <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-neutral-900 mt-1">
+          ¿Cómo comprar?
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div class="p-6 rounded-3xl bg-crema-50 border border-crema-200 text-center">
+          <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-rosa-100 text-dorado-600 font-serif-title font-bold text-xl flex items-center justify-center border border-dorado-400/30">
+            1
+          </div>
+          <h3 class="font-serif-title text-lg font-bold text-neutral-900 mb-2">Elige tus productos</h3>
+          <p class="text-sm text-neutral-600">Selecciona tus cosméticos y tonos favoritos y agrégalos a tu carrito.</p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-crema-50 border border-crema-200 text-center">
+          <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-rosa-100 text-dorado-600 font-serif-title font-bold text-xl flex items-center justify-center border border-dorado-400/30">
+            2
+          </div>
+          <h3 class="font-serif-title text-lg font-bold text-neutral-900 mb-2">Transfiere sin comisiones</h3>
+          <p class="text-sm text-neutral-600">Paga el total por transferencia SPEI o desde tu app de Mercado Pago.</p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-crema-50 border border-crema-200 text-center">
+          <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-rosa-100 text-dorado-600 font-serif-title font-bold text-xl flex items-center justify-center border border-dorado-400/30">
+            3
+          </div>
+          <h3 class="font-serif-title text-lg font-bold text-neutral-900 mb-2">Confirma por WhatsApp</h3>
+          <p class="text-sm text-neutral-600">Envíanos el resumen de tu pedido y adjunta tu captura para coordinar la entrega.</p>
+        </div>
+      </div>
+
+      <!-- Sección directa para comprobante de Mercado Pago -->
+      <div class="mt-10 bg-gradient-to-r from-sky-50 via-white to-emerald-50 border border-emerald-200 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5 shadow-sm">
+        <div class="text-center md:text-left max-w-xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold uppercase tracking-wider mb-2">
+            ✦ Verificación rápida
+          </span>
+          <h3 class="font-serif-title text-xl sm:text-2xl font-bold text-neutral-900">
+            ¿Ya pagaste por Mercado Pago?
+          </h3>
+          <p class="text-xs sm:text-sm text-neutral-600 mt-1">
+            Envíanos tu comprobante de pago directamente a nuestro WhatsApp para confirmar tu pedido y preparar tu entrega o envío.
+          </p>
+        </div>
+        <a
+          href="https://wa.me/message/NOAJ43G2ER6ZA1"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition active:scale-[0.98]"
+        >
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.125.553 4.12 1.522 5.854l-1.522 5.561 5.714-1.498c1.674.913 3.591 1.433 5.629 1.433 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
+          </svg>
+          Enviar comprobante por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PIE DE PÁGINA ==================== -->
+  <footer class="bg-neutral-900 text-neutral-300 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center gap-2 mb-3">
+        <img src="Logo.jpeg" alt="Aura Felino" class="w-8 h-8 rounded-full object-cover border border-dorado-400/60" onerror="this.style.display='none';" />
+        <span id="brand-name-footer" class="font-serif-title text-xl font-semibold text-white">Aura Felino</span>
+      </div>
+      <p class="text-xs sm:text-sm text-neutral-400 max-w-md mx-auto">
+        Cosméticos, skincare, accesorios, velas y más seleccionados para ti.
+      </p>
+      <div class="mt-6 pt-6 border-t border-neutral-800 text-xs text-neutral-500 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+        <span>&copy; <span id="current-year"></span> <span id="brand-name-copy">Aura Felino</span>. Todos los derechos reservados.</span>
+        <button id="open-admin-btn" type="button" class="text-neutral-500 hover:text-dorado-400 underline transition-colors">
+          Acceso administrador
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DE ADMINISTRADOR (SOLO PARA TI) ==================== -->
+  <div id="admin-modal" class="fixed inset-0 z-[65] hidden items-center justify-center p-4 bg-neutral-900/60 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col border border-crema-200">
+      <div class="px-6 py-4 bg-gradient-to-r from-neutral-900 to-neutral-800 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-dorado-400">Panel privado</span>
+          <h3 class="font-serif-title text-xl font-bold">Administrador</h3>
+        </div>
+        <button id="close-admin-btn" type="button" aria-label="Cerrar panel de administrador" class="p-2 rounded-full hover:bg-white/10 text-neutral-300 hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-sm">
+        <!-- Vista de inicio de sesión -->
+        <div id="admin-login-view" class="space-y-4">
+          <p class="text-neutral-600 text-xs sm:text-sm">
+            Ingresa tu PIN de administrador para agregar o eliminar productos de la tienda.
+          </p>
+          <div>
+            <label for="admin-pin-input" class="block text-xs font-medium text-neutral-700 mb-1">PIN de administrador</label>
+            <input
+              type="password"
+              id="admin-pin-input"
+              placeholder="Ingresa tu PIN"
+              class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-crema-200 bg-crema-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300"
+            />
+          </div>
+          <p id="admin-login-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+          <button
+            id="admin-login-btn"
+            type="button"
+            class="w-full bg-neutral-900 hover:bg-rosa-500 text-white font-semibold py-3 rounded-full text-sm transition"
+          >
+            Entrar al panel
+          </button>
+        </div>
+
+        <!-- Vista de gestión de productos (solo visible después del PIN) -->
+        <div id="admin-panel-view" class="hidden space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+              Sesión de administrador activa
+            </span>
+            <button id="admin-logout-btn" type="button" class="text-xs font-semibold text-red-600 hover:underline">
+              Cerrar sesión
+            </button>
+          </div>
+
+          <form id="admin-add-product-form" class="bg-crema-50 border border-crema-200 rounded-2xl p-4 space-y-3">
+            <h4 class="font-semibold text-neutral-900 text-sm">Agregar nuevo producto</h4>
+            <div>
+              <label for="admin-prod-name" class="block text-xs font-medium text-neutral-700 mb-1">Nombre *</label>
+              <input type="text" id="admin-prod-name" required placeholder="Ej. Máscara de Pestañas Volumen" class="w-full px-3 py-2 text-sm rounded-xl border border-crema-200 bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="admin-prod-category" class="block text-xs font-medium text-neutral-700 mb-1">Categoría *</label>
+                <select id="admin-prod-category" class="w-full px-3 py-2 text-sm rounded-xl border border-crema-200 bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300">
+                  <!-- Se llena dinámicamente -->
+                </select>
+              </div>
+              <div>
+                <label for="admin-prod-price" class="block text-xs font-medium text-neutral-700 mb-1">Precio (MXN) *</label>
+                <input type="number" id="admin-prod-price" min="1" step="0.01" required placeholder="199" class="w-full px-3 py-2 text-sm rounded-xl border border-crema-200 bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300" />
+              </div>
+            </div>
+            <div>
+              <label for="admin-prod-desc" class="block text-xs font-medium text-neutral-700 mb-1">Descripción corta *</label>
+              <textarea id="admin-prod-desc" rows="2" required placeholder="Describe el producto en una frase." class="w-full px-3 py-2 text-sm rounded-xl border border-crema-200 bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300 resize-none"></textarea>
+            </div>
+            <div class="space-y-1.5">
+              <label for="admin-prod-img" class="block text-xs font-medium text-neutral-700">Foto del producto (carpeta <code>fotos de productos/</code>)</label>
+              <div class="flex gap-2">
+                <input type="text" id="admin-prod-img" placeholder="fotos de productos/labial.jpg" class="flex-1 px-3 py-2 text-sm rounded-xl border border-crema-200 bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300" />
+                <label class="shrink-0 inline-flex items-center px-3 py-2 rounded-xl border border-crema-200 bg-white hover:bg-rosa-50 text-xs font-semibold text-neutral-700 cursor-pointer transition">
+                  Elegir archivo
+                  <input type="file" id="admin-prod-img-file" accept="image/*" class="hidden" />
+                </label>
+              </div>
+              <p class="text-[11px] text-neutral-500">Si escribes solo el nombre (ej. <code>vela.jpg</code>), se guardará como <code>fotos de productos/vela.jpg</code>.</p>
+            </div>
+
+            <!-- Variantes / Tonos / Tallas -->
+            <div class="space-y-2 pt-1 border-t border-crema-200">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-neutral-700">Tonos, tallas o variantes *</span>
+                <button type="button" id="admin-add-variant-btn" class="text-xs font-semibold text-rosa-500 hover:underline">+ Añadir otra variante</button>
+              </div>
+              <div id="admin-variants-list" class="space-y-2">
+                <!-- Filas de variantes dinámicas -->
+              </div>
+            </div>
+
+            <button type="submit" class="w-full bg-neutral-900 hover:bg-rosa-500 text-white font-semibold py-2.5 rounded-full text-sm transition">
+              + Agregar producto al catálogo
+            </button>
+          </form>
+
+          <!-- Exportar productos.json para GitHub Pages -->
+          <div class="bg-rosa-50/70 border border-dorado-400/40 rounded-2xl p-4 space-y-2.5">
+            <p class="text-xs font-semibold text-neutral-900">Publicar cambios en GitHub Pages</p>
+            <p class="text-[11px] text-neutral-600 leading-relaxed">
+              Los cambios que hagas aquí se ven de inmediato en este navegador. Cuando termines de agregar o quitar productos, descarga el archivo <code>productos.json</code> y súbelo a tu repositorio de GitHub junto con las fotos en la carpeta <code>fotos de productos/</code>.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="admin-export-json-btn" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-full text-xs transition shadow-sm">
+                Descargar productos.json
+              </button>
+              <button type="button" id="admin-reset-catalog-btn" class="px-3 py-2 rounded-full border border-crema-200 bg-white hover:bg-red-50 text-neutral-600 hover:text-red-600 text-xs font-medium transition">
+                Recargar base
+              </button>
+            </div>
+          </div>
+
+          <!-- Sección de anuncio superior y banners principales (solo admin) -->
+          <div class="bg-crema-50 border border-crema-200 rounded-2xl p-4 space-y-3">
+            <h4 class="font-semibold text-neutral-900 text-sm">Barra de anuncios y Banners</h4>
+
+            <!-- Texto barra superior -->
+            <div class="space-y-1.5 pb-3 border-b border-crema-200">
+              <label for="admin-announcement-input" class="block text-xs font-medium text-neutral-700">Texto de la barra superior</label>
+              <div class="flex gap-2">
+                <input
+                  type="text"
+                  id="admin-announcement-input"
+                  placeholder="Ej. Mayoreo sin mínimo de compra"
+                  class="flex-1 px-3 py-2 text-xs rounded-xl border border-crema-200 bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300"
+                />
+                <button
+                  type="button"
+                  id="admin-save-announcement-btn"
+                  class="shrink-0 px-3.5 py-2 rounded-xl bg-rosa-400 hover:bg-rosa-500 text-white text-xs font-semibold transition"
+                >
+                  Guardar
+                </button>
+              </div>
+            </div>
+
+            <!-- Formulario agregar / editar banner -->
+            <form id="admin-banner-form" class="space-y-2.5">
+              <input type="hidden" id="admin-banner-edit-id" value="" />
+              <div class="flex items-center justify-between">
+                <span id="admin-banner-form-title" class="text-xs font-semibold text-neutral-800">Agregar nuevo banner</span>
+                <button type="button" id="admin-banner-cancel-edit" class="hidden text-[11px] font-semibold text-neutral-500 hover:text-neutral-800 underline">
+                  Cancelar edición
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input type="text" id="admin-banner-badge" placeholder="Etiqueta (ej. Oferta)" class="px-3 py-1.5 text-xs rounded-xl border border-crema-200 bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300" />
+                <select id="admin-banner-gradient" class="px-3 py-1.5 text-xs rounded-xl border border-crema-200 bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300">
+                  <option value="from-rosa-100 via-rosa-50 to-crema-100">Rosa Pastel</option>
+                  <option value="from-emerald-50 via-crema-50 to-rosa-100">Menta & Rosa</option>
+                  <option value="from-amber-50 via-crema-50 to-rosa-50">Dorado & Crema</option>
+                  <option value="from-rosa-50 via-purple-50 to-crema-100">Lavanda & Rosa</option>
+                </select>
+              </div>
+              <input type="text" id="admin-banner-title" required placeholder="Título del banner *" class="w-full px-3 py-1.5 text-xs rounded-xl border border-crema-200 bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300" />
+              <textarea id="admin-banner-subtitle" rows="2" placeholder="Descripción corta" class="w-full px-3 py-1.5 text-xs rounded-xl border border-crema-200 bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300 resize-none"></textarea>
+              <div class="grid grid-cols-2 gap-2">
+                <input type="text" id="admin-banner-btn-text" placeholder="Texto botón (ej. Ver más)" class="px-3 py-1.5 text-xs rounded-xl border border-crema-200 bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300" />
+                <input type="text" id="admin-banner-link" placeholder="Enlace (#catalogo o https://...)" class="px-3 py-1.5 text-xs rounded-xl border border-crema-200 bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300" />
+              </div>
+              <div class="flex gap-2">
+                <input type="text" id="admin-banner-img" placeholder="Imagen personalizada (opcional)" class="flex-1 px-3 py-1.5 text-xs rounded-xl border border-crema-200 bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300" />
+                <label class="shrink-0 inline-flex items-center px-3 py-1.5 rounded-xl border border-crema-200 bg-white hover:bg-rosa-50 text-[11px] font-semibold text-neutral-700 cursor-pointer transition">
+                  Subir
+                  <input type="file" id="admin-banner-img-file" accept="image/*" class="hidden" />
+                </label>
+              </div>
+              <button type="submit" id="admin-banner-submit-btn" class="w-full bg-neutral-900 hover:bg-rosa-500 text-white font-semibold py-2 rounded-full text-xs transition">
+                + Agregar banner
+              </button>
+            </form>
+
+            <div id="admin-banners-list" class="space-y-2 pt-2 border-t border-crema-200">
+              <!-- Se llena dinámicamente -->
+            </div>
+
+            <button
+              type="button"
+              id="admin-export-banners-btn"
+              class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-full text-xs transition shadow-sm"
+            >
+              Descargar banners.json
+            </button>
+          </div>
+
+          <!-- Sección de cupones de días especiales (solo admin) -->
+          <div class="bg-crema-50 border border-crema-200 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h4 class="font-semibold text-neutral-900 text-sm">Cupones de días especiales</h4>
+                <p class="text-[11px] text-neutral-500">Activa o desactiva manualmente cuando quieras (20%–30%).</p>
+              </div>
+              <button
+                type="button"
+                id="admin-reroll-coupons-btn"
+                class="shrink-0 px-2.5 py-1.5 rounded-full border border-dorado-400/50 bg-white hover:bg-rosa-50 text-[11px] font-semibold text-dorado-600 transition"
+                title="Cambiar porcentajes aleatoriamente entre 20% y 30%"
+              >
+                Re-sortear %
+              </button>
+            </div>
+            <div id="admin-coupons-list" class="space-y-2">
+              <!-- Se llena dinámicamente -->
+            </div>
+            <button
+              type="button"
+              id="admin-export-coupons-btn"
+              class="w-full bg-neutral-900 hover:bg-rosa-500 text-white font-semibold py-2 px-4 rounded-full text-xs transition shadow-sm"
+            >
+              Descargar cupones.json
+            </button>
+            <p class="text-[11px] text-neutral-500 leading-relaxed">
+              Los cambios se guardan al instante en este navegador. Para que todos tus clientes en GitHub Pages puedan usar el cupón activo, descarga <code>cupones.json</code> y súbelo a tu repositorio.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="font-semibold text-neutral-900 text-sm">Productos actuales (<span id="admin-products-count">0</span>)</h4>
+            <div id="admin-products-list" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ==================== OVERLAY Y CARRITO LATERAL (DRAWER) ==================== -->
+  <div id="cart-overlay" class="fixed inset-0 bg-neutral-900/50 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+
+  <aside
+    id="cart-drawer"
+    aria-label="Carrito de compras"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col"
+  >
+    <!-- Header del carrito -->
+    <div class="px-5 py-4 border-b border-crema-200 flex items-center justify-between bg-crema-50">
+      <div class="flex items-center gap-2">
+        <span class="text-dorado-500">✦</span>
+        <h2 class="font-serif-title text-xl font-bold text-neutral-900">Tu Carrito</h2>
+      </div>
+      <button
+        id="close-cart-btn"
+        type="button"
+        aria-label="Cerrar carrito"
+        class="p-2 rounded-full hover:bg-rosa-100 text-neutral-600 hover:text-neutral-900 transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Contenido scrollable: Lista de productos + Formulario de cliente -->
+    <div class="flex-1 overflow-y-auto px-5 py-4 space-y-6">
+      <!-- Lista de artículos -->
+      <div id="cart-items-container" class="space-y-3">
+        <!-- Se llena dinámicamente -->
+      </div>
+
+      <!-- Formulario rápido de cliente -->
+      <div id="customer-form-section" class="border-t border-crema-200 pt-5 hidden">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-neutral-800 mb-3 flex items-center gap-1.5">
+          <span>Datos para tu pedido</span>
+        </h3>
+        <form id="checkout-form" class="space-y-3" novalidate>
+          <div>
+            <label for="customer-name" class="block text-xs font-medium text-neutral-700 mb-1">Nombre completo *</label>
+            <input
+              type="text"
+              id="customer-name"
+              required
+              placeholder="Ej. María Fernanda López"
+              class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-crema-200 bg-crema-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300 focus:border-rosa-300 transition"
+            />
+          </div>
+
+          <div>
+            <label for="customer-phone" class="block text-xs font-medium text-neutral-700 mb-1">Teléfono (WhatsApp) *</label>
+            <input
+              type="tel"
+              id="customer-phone"
+              required
+              placeholder="Ej. 9991234567"
+              class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-crema-200 bg-crema-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300 focus:border-rosa-300 transition"
+            />
+          </div>
+
+          <!-- Modalidad de entrega -->
+          <div>
+            <span class="block text-xs font-medium text-neutral-700 mb-1.5">Método de entrega *</span>
+            <div class="grid grid-cols-1 gap-2">
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-crema-200 bg-crema-50 cursor-pointer hover:border-rosa-300 transition has-[:checked]:border-rosa-400 has-[:checked]:bg-rosa-50">
+                <input type="radio" name="delivery-type" value="Entrega en tienda" checked class="accent-rosa-500" />
+                <span class="text-xs font-medium text-neutral-800">Entrega en tienda</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-crema-200 bg-crema-50 cursor-pointer hover:border-rosa-300 transition has-[:checked]:border-rosa-400 has-[:checked]:bg-rosa-50">
+                <input type="radio" name="delivery-type" value="Entrega personal" class="accent-rosa-500" />
+                <span class="text-xs font-medium text-neutral-800">Entrega personal (especificar zona / lugar)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-crema-200 bg-crema-50 cursor-pointer hover:border-rosa-300 transition has-[:checked]:border-rosa-400 has-[:checked]:bg-rosa-50">
+                <input type="radio" name="delivery-type" value="Envío por paquetería" class="accent-rosa-500" />
+                <span class="text-xs font-medium text-neutral-800">Envío por paquetería</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Lugar / zona para entrega personal -->
+          <div id="personal-location-wrapper" class="hidden">
+            <label for="customer-personal-location" class="block text-xs font-medium text-neutral-700 mb-1">¿De dónde eres o dónde sería la entrega personal? *</label>
+            <input
+              type="text"
+              id="customer-personal-location"
+              placeholder="Ej. Centro, colonia, plaza o punto de encuentro"
+              class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-crema-200 bg-crema-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300 focus:border-rosa-300 transition"
+            />
+          </div>
+
+          <!-- Dirección de envío (visible solo si elige Envío por paquetería) -->
+          <div id="address-field-wrapper" class="hidden">
+            <label for="customer-address" class="block text-xs font-medium text-neutral-700 mb-1">Dirección completa para paquetería *</label>
+            <textarea
+              id="customer-address"
+              rows="2"
+              placeholder="Calle, número, colonia, código postal, ciudad y referencias"
+              class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-crema-200 bg-crema-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300 focus:border-rosa-300 transition resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Forma de pago -->
+          <div>
+            <span class="block text-xs font-medium text-neutral-700 mb-1.5">Forma de pago *</span>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-crema-200 bg-crema-50 cursor-pointer hover:border-rosa-300 transition has-[:checked]:border-rosa-400 has-[:checked]:bg-rosa-50">
+                <input type="radio" name="payment-method" value="Transferencia (SPEI / Mercado Pago)" checked class="accent-rosa-500" />
+                <span class="text-xs font-medium text-neutral-800">Transferencia</span>
+              </label>
+              <label id="cash-payment-option" class="flex items-center gap-2 p-2.5 rounded-xl border border-crema-200 bg-crema-50 cursor-pointer hover:border-rosa-300 transition has-[:checked]:border-rosa-400 has-[:checked]:bg-rosa-50">
+                <input type="radio" name="payment-method" value="Efectivo" class="accent-rosa-500" />
+                <span class="text-xs font-medium text-neutral-800">Efectivo</span>
+              </label>
+            </div>
+            <p id="cash-disabled-note" class="hidden text-[11px] text-neutral-500 mt-1">
+              El pago en efectivo aplica únicamente para entrega en tienda o entrega personal.
+            </p>
+          </div>
+
+          <!-- Mensaje de validación en línea -->
+          <p id="form-error-msg" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer del carrito con cupones, totales y botón finalizar -->
+    <div class="px-5 py-4 border-t border-crema-200 bg-crema-50 space-y-3">
+      <!-- Campo de cupón -->
+      <div id="coupon-section" class="space-y-1.5 hidden">
+        <div class="flex gap-2">
+          <input
+            type="text"
+            id="coupon-input"
+            placeholder="¿Tienes un cupón especial?"
+            class="flex-1 px-3 py-2 text-xs uppercase tracking-wider rounded-xl border border-crema-200 bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300 focus:border-rosa-300 transition"
+          />
+          <button
+            id="apply-coupon-btn"
+            type="button"
+            class="shrink-0 px-4 py-2 rounded-xl bg-neutral-900 hover:bg-rosa-500 text-white text-xs font-semibold transition active:scale-95"
+          >
+            Aplicar
+          </button>
+        </div>
+        <div id="applied-coupon-badge" class="hidden items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs">
+          <span id="applied-coupon-text" class="font-semibold truncate"></span>
+          <button id="remove-coupon-btn" type="button" class="text-[11px] font-bold text-red-600 hover:underline shrink-0">Quitar</button>
+        </div>
+        <p id="coupon-error-msg" class="hidden text-[11px] font-medium text-red-600 px-1"></p>
+      </div>
+
+      <div class="space-y-1 text-sm">
+        <div class="flex justify-between text-neutral-600">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00 MXN</span>
+        </div>
+        <div id="cart-discount-row" class="hidden justify-between text-emerald-700 font-medium">
+          <span id="cart-discount-label">Descuento</span>
+          <span id="cart-discount">-$0.00 MXN</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-neutral-900 pt-1 border-t border-crema-200">
+          <span>Total a pagar</span>
+          <span id="cart-total" class="text-rosa-500">$0.00 MXN</span>
+        </div>
+      </div>
+
+      <button
+        id="finalize-order-btn"
+        type="button"
+        class="w-full bg-neutral-900 hover:bg-rosa-500 disabled:bg-neutral-300 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-full text-sm transition-all shadow-md active:scale-[0.98]"
+      >
+        Finalizar Compra
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== MODAL FINALIZAR COMPRA (PAGO SPEI / MP) ==================== -->
+  <div id="payment-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-neutral-900/60 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col border border-crema-200">
+      <!-- Encabezado modal -->
+      <div class="px-6 py-4 bg-gradient-to-r from-rosa-50 to-crema-50 border-b border-crema-200 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-dorado-600">Pago sin comisiones</span>
+          <h3 class="font-serif-title text-xl font-bold text-neutral-900">Resumen y Transferencia</h3>
+        </div>
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="Cerrar modal de pago"
+          class="p-2 rounded-full hover:bg-rosa-100 text-neutral-600 hover:text-neutral-900 transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cuerpo del modal -->
+      <div class="p-6 overflow-y-auto space-y-5 text-sm">
+        <!-- Resumen del pedido -->
+        <div class="bg-crema-50 border border-crema-200 rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <p class="font-semibold text-neutral-900 text-xs uppercase tracking-wider">Resumen del pedido</p>
+            <img src="Logo.jpeg" alt="Aura Felino" class="w-7 h-7 rounded-full object-cover border border-dorado-400/50" onerror="this.style.display='none';" />
+          </div>
+          <div id="modal-order-summary" class="space-y-1 text-neutral-700 text-xs sm:text-sm"></div>
+          <div class="pt-2 mt-2 border-t border-crema-200 flex justify-between font-bold text-neutral-900">
+            <span>Total a transferir:</span>
+            <span id="modal-order-total" class="text-rosa-500 text-base">$0.00 MXN</span>
+          </div>
+        </div>
+
+        <!-- Campo de código de descuento en la sección de pagar -->
+        <div class="bg-rosa-50/70 border border-rosa-200 rounded-2xl p-3.5 space-y-2">
+          <label for="modal-coupon-input" class="block text-xs font-semibold text-neutral-800">
+            ¿Tienes un código de descuento de nuestro grupo?
+          </label>
+          <div class="flex gap-2">
+            <input
+              type="text"
+              id="modal-coupon-input"
+              placeholder="Ej. SANVALENTIN"
+              class="flex-1 px-3 py-2 text-xs uppercase tracking-wider rounded-xl border border-crema-200 bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300 transition"
+            />
+            <button
+              id="modal-apply-coupon-btn"
+              type="button"
+              class="shrink-0 px-4 py-2 rounded-xl bg-neutral-900 hover:bg-rosa-500 text-white text-xs font-semibold transition active:scale-95"
+            >
+              Aplicar
+            </button>
+          </div>
+          <div id="modal-applied-coupon-badge" class="hidden items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs">
+            <span id="modal-applied-coupon-text" class="font-semibold truncate"></span>
+            <button id="modal-remove-coupon-btn" type="button" class="text-[11px] font-bold text-red-600 hover:underline shrink-0">Quitar</button>
+          </div>
+          <p id="modal-coupon-error-msg" class="hidden text-[11px] font-medium text-red-600 px-1"></p>
+        </div>
+
+        <!-- Datos bancarios / Mercado Pago -->
+        <div id="payment-transfer-box" class="border border-dorado-400/50 bg-rosa-50/40 rounded-2xl p-4 space-y-3">
+          <p class="text-xs font-semibold text-neutral-800">
+            Realiza tu transferencia SPEI o desde Mercado Pago con los siguientes datos:
+          </p>
+
+          <div class="bg-white rounded-xl p-3 border border-crema-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="block text-[11px] uppercase tracking-wider text-neutral-500 font-medium">CLABE Interbancaria</span>
+              <span id="modal-clabe-text" class="font-mono font-bold text-neutral-900 text-sm sm:text-base tracking-wide break-all"></span>
+            </div>
+            <button
+              id="copy-clabe-btn"
+              type="button"
+              class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-semibold transition active:scale-95"
+            >
+              <svg class="w-4 h-4 text-dorado-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copy-clabe-label">Copiar CLABE</span>
+            </button>
+          </div>
+
+          <div class="bg-white rounded-xl p-3 border border-crema-200">
+            <span class="block text-[11px] uppercase tracking-wider text-neutral-500 font-medium">Usuario / Alias de Mercado Pago</span>
+            <span id="modal-alias-text" class="font-semibold text-neutral-900 text-sm"></span>
+          </div>
+
+          <a
+            href="mercadopago://home"
+            class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-semibold text-xs sm:text-sm transition"
+          >
+            Abrir app de Mercado Pago
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+          <a
+            href="https://www.mercadopago.com.mx/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block text-center text-[11px] text-sky-700 hover:underline"
+          >
+            Si no abre la app, ir a Mercado Pago web
+          </a>
+        </div>
+
+        <!-- Caja para pago en efectivo -->
+        <div id="payment-cash-box" class="hidden border border-emerald-200 bg-emerald-50/70 rounded-2xl p-4 space-y-1.5">
+          <p class="text-xs font-semibold text-emerald-900">Pago en efectivo al momento de la entrega</p>
+          <p class="text-xs text-emerald-800">
+            Tu pedido se pagará en efectivo al momento de recibirlo. Envía tu resumen por WhatsApp para confirmar horario y disponibilidad.
+          </p>
+        </div>
+
+        <!-- Botón para descargar ticket de compra rosita -->
+        <button
+          id="download-ticket-btn"
+          type="button"
+          class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-gradient-to-r from-rosa-300 via-rosa-400 to-rosa-500 hover:brightness-105 text-white font-bold text-xs sm:text-sm shadow-md transition active:scale-[0.98]"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+          </svg>
+          Descargar ticket de compra
+        </button>
+
+        <!-- Botón para copiar el resumen del pedido -->
+        <button
+          id="copy-summary-btn"
+          type="button"
+          class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-crema-100 hover:bg-crema-200 text-neutral-800 border border-crema-200 font-semibold text-xs sm:text-sm transition active:scale-95"
+        >
+          <span id="copy-summary-label">Copiar resumen del pedido</span>
+        </button>
+
+        <!-- Instrucción final + Botones WhatsApp -->
+        <div class="space-y-2.5">
+          <p class="text-xs text-center text-neutral-600">
+            Una vez hecha tu transferencia, presiona el botón verde para enviarnos tu pedido y adjuntar tu comprobante por WhatsApp.
+          </p>
+          <a
+            id="whatsapp-confirm-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg transition active:scale-[0.98]"
+          >
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.125.553 4.12 1.522 5.854l-1.522 5.561 5.714-1.498c1.674.913 3.591 1.433 5.629 1.433 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
+            </svg>
+            Enviar pedido y comprobante por WhatsApp
+          </a>
+          <a
+            id="whatsapp-mp-proof-btn"
+            href="https://wa.me/message/NOAJ43G2ER6ZA1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm shadow-md transition active:scale-[0.98]"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.125.553 4.12 1.522 5.854l-1.522 5.561 5.714-1.498c1.674.913 3.591 1.433 5.629 1.433 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
+            </svg>
+            Enviar comprobante de Mercado Pago (WhatsApp personal)
+          </a>
+          <a
+            id="whatsapp-group-btn"
+            href="https://chat.whatsapp.com/B8P0wTmiAgREbhB9l7poZ2?s=cl&p=a&iam=2"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-semibold text-xs sm:text-sm transition"
+          >
+            Únete a nuestro grupo de WhatsApp Aura Felino
+          </a>
+          <p class="text-[11px] text-center text-neutral-500">
+            El pedido prellenado se envía al WhatsApp personal (+52 985 593 4185).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST DE NOTIFICACIÓN ==================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 translate-y-4 transition-all duration-300 bg-neutral-900 text-white px-5 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2 border border-dorado-400/40"
+  >
+    <span class="text-dorado-400">✦</span>
+    <span id="toast-message">Producto agregado</span>
+  </div>
+
+  <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN DE LA TIENDA (EDITA ESTOS VALORES FÁCILMENTE)
+    // =========================================================================
+    const NOMBRE_TIENDA   = "Aura Felino";
+    const LOGO_DATA_URI   = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCADIAMgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD64ooornPoAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAorD8Qa+2hzWLG3MlvJITcuAS0UYGNwA6kEgn2Dd8VsW88F3apc2s8c8Eg3JLEwZWHqCOtAXJKKp/wBraWdXXShqFs18ylxbLIDJtHUlRyB9auUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRQMZ56UAcffa0NZ8dSeGdMRXFkinULnGdjMNywp6NjDMewKgcniabwNYrK0+mXd1pszHJe0laLJ9SFIDf8CBrnvgyDdaF4g1i4+a8utevfOY9QVlIA/ABa9LoJjqrs4fRYJdD8aw2GtCKWa5jdbO/RAhlI+ZkkAwN+BkEAZAPGRz3FcN8Trt9P07w7qEan9zr1nvcfwIzlGJ9vmx+NdyetALsFFFFBQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUdaKKAPO/BsDeF/iJr+gy8WWq3B1Kyft5pGJY/qdoYfR/SvQ2ZUQuzBVAySegFee6NfQeK/F/irSIissGk3cX2e9iPHmlcyIpHdGAOR0LEV0L61LYxtZ6/bTFCpX7XDGXVh0+ZV5B9wCPp0oJjojFvtQj+IYt9M0RZG0MSrNd38kZRZwp3COIMASCQMtjGOBnOR3nasPw5daHHpMGmaXqllOIV2Kkcq78DpleucVudDzQNLqFFFFAwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigArK8T/av+EJ1gWUjR3JsphC6cFXKEKR75xWrTJY1lheJhlWBU0AzivhLoVponwo0X7OgDz2cUsh7klcnPvkkn3Nds8aSLtdFYehGazfD1n/Z2gx6cBhbdnjQei7iQPyOKz/Enj/wZ4RmSDxF4hs7K4kGUtixeZvpGoLfpQSrJFzUfC+harGVvdOgk9CyAkfTPSuL1Wx8Z+A86l4au5db0lOZdHvpSxC9/JlOWQ+gJK+w610el/Ebwdq0iJbaq8Rc4T7ZbS2wb6GRQD+ddQyq6FWAZWHIPIIoCyexieE/FmjeM/DiazoszNHuMc0Mo2y28g+9HIv8ACw/+uK3K8T12JvhV8bdO8S2ZMfh/xBMmn6pEPuLIxxFN7EHgn0Ne2Hg4pIIu+4UUUUygooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigDzT4zePdQ8F+FLXT/AA3GJPEetz/ZLAYz5fHzS4/2QRj3I9Kz/hn8G9O8P2w13xIW1bxBdfvbi7uiXcseTyeas67o66z+1ToEl2oe307RJriJT08wyhSfyIr1KkZpXd2Y2raSZ9NNpptraRO42mV4wwQeoXoT9ePrUfhPQrzw7obafd6tcaiPMZ43n25jB/gXAACjsO3at2imXbqedfHPSk1T4E6+SP3lrbm6jburJ8wP6V1/hbUH1bwNo2qSHL3VjDMx92jBP61yXxy1RNL+AniHJ/fXkIsYE7vJKwQAfgSfwrqvCNk2m+AdF09vvW9lFEf+AoBS6k/aNmiiimWFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUVQk1eyTVH08To1xGFaSMH5kDZ2kj32n8qAMHxPbvp3inSvF0MTSC0V7a5VBljBJjcQO5BVWx32kd66qGaG5to7i3lSWGRQ6SIcqwPQg0SRxzQmORQyMOQa46+8N+I9JnkuvBmrR26uxd7G6j823cnqduQVJ9VIz3BoFsdpTZJEiieWV1SNAWZ2OAoHUk9hXl154p+NNvmGDwJ4fuJOgnF5MF+u3bn9a5u98CfFr4jyiDx74gh0/RicvpWlKYYpB6O2dzj2NBLn2RW1TVm+NPxj07TtG3S+EPD9wZmuQDsvbkcbh6oo4B7kn1r35EWONUUYVRgCsTwt4T0jwjokem6TbJEiKFyq4zW7QOKa1YUUUUFBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAIzKkbO5AVRkk9hXjevyjQvjbpWuiU+T4ggOn3iknEc6kvB/47uT6g13HibxK8Ov23hLSkil1O7hM8rSjMdtBnb5jgfeJPCr3OeQBWF4/8Fi8+Fk9hp00surpIt7bXDn52nhVnXGOAOCMDgZrCq21ePQiWp20mqpaeGptTeGadbeIyOkChnIUZOASM8DpWf4Q8V2ni7RYdY07zDZ3Cl4jIu1sZI5HbpWT4Q8QQeIfh6mpxY2Xli0pX+62whl/BgR+FY/wKwPhLow/6YN/6MarU7zSWzV/yC+qOjt/HNne+ONR8M21teJfacENxHNGFBDjKlTnByKh8P8Aj2HxPqV5DpOn3xSzuHtJxOqxMkq/eXBbtmuasgB+1D4q97Gx/kab8LsDxh40AwP+Kjuv5LURnJtJ93+Aru52b+LoY/G3/CMT209tqH2YXaJLtKyxbtpZWUnoeoODTtF8XW/iNWudGt5rqxDMkd0NqJKVJBKZOSMgjOMHFSavp/hfQLnVfHt/ZIt1HZFbm7YszeSgztAJwM46ADJrnPhhpajwlFPZ2h0XTrgm4t9OikMjxI53Dc755IOdq4AzjnrVKUublY9UzpdL8U2Wqa3e6Xb+Yl3YyCK7tpV2vCSMrnsQRyCCQa6GvKfCGpRD4veMdHt7SFBaXsWbkAmWfdH/AMtGJJYgggH0r1aqpy5o3HF3CiiirKCiiigAooooAKKKKACiiigAooooAKKKKACiiigDzbxL4a8SWfxaHjLQdOTVrW8sUsby0E6wyxFGLJIhf5SOcEZFdXptvq8jDUdUtRFJGhWCyWVXYZ6lm4XdxjA4Azyc1vUVChZ6MVjy34d+D/FOg32s2Wt6fbW2k3F5Nc2K290shhSRiTEwwPXII7k1f8BeGtb8FaQPDl5aNd21pI4tL+2dSJYWYsokQkFXGSDjIPrXZ6rqL6f9lCLETPKY90pbC4Rm/hBP8OKhOuIs16jQofsigvtl+ZiVU8LjgfN1J7VMYKNtdgUTjbPwx4iT446z4pm09Rpd9ZwQxnz080PEO656HJ70z4deE/E2ia74ivPEFnbwLqOpyahAYLgS4D/wt0wRgV3WoaumnyyIbaaYxiIkRYJO9ynA74xmkbWYWk8u1j+0O/liHawCyb1Zs57ABSSaFTimnfv+IuTqR+J9Ch8T+C9U8O3Epijv7Z7cyAZKEjg/gcGua8M2/jDS9CttIvNDRb23iW3N6lyhtZAo2iQDO8ZAB27evGe9djaXbXEk0M0PkzwkB03bhgjIIPcHnsOhq1VOKb5kOx594f8ABGo6J8U/EGsyNHcWGqJbyxzhwHSSNCrhl9ycgivQR0oopxioqyBKwUUUVQwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAIpbeOWeCZt26Bi6YPcqV5/Amqs2kxzfbFa6uFju+XjUrgHAG4cZzhR7VfooApf2ZE0glmmmmlBjJdyATscuvQAdTUf9iWIlnlh82GSWRZt0bY2OARlR0GdxyOhyfWtGilZBcr2tolr5jeZJLLK26SWQgsxAwOgAAA7AVYoopgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH/9k=";
+    const CLABE_SPEI      = "722969020034517984";
+    const ALIAS_MP        = "Aura Felino";
+    const NUMERO_WHATSAPP = "9855934185"; // +52 985 593 4185 (sin +52 ni espacios)
+    const LINK_GRUPO_WA   = "https://chat.whatsapp.com/B8P0wTmiAgREbhB9l7poZ2?s=cl&p=a&iam=2";
+    const LINK_COMPROBANTE_WA = "https://wa.me/message/NOAJ43G2ER6ZA1";
+    const CARPETA_FOTOS   = "fotos de productos";
+    const STORAGE_CART_KEY = "aura_felino_cart_v1";
+    const STORAGE_USER_KEY = "aura_felino_customer_v1";
+    const STORAGE_CATALOG_KEY = "aura_felino_catalog_draft_v4";
+    const STORAGE_COUPONS_KEY = "aura_felino_coupons_v1";
+    const STORAGE_APPLIED_COUPON_KEY = "aura_felino_applied_coupon_v1";
+    const STORAGE_BANNERS_KEY = "aura_felino_banners_v3";
+    const ADMIN_PIN = "0826"; // PIN privado para el panel de administrador
+
+    const ANUNCIO_BASE = "Mayoreo a partir de $500 MXN ✦ Envíos a todo México";
+    const BANNERS_BASE = [
+      {
+        id: 1,
+        etiqueta: "Comunidad Aura Felino",
+        titulo: "Únete a nuestro grupo de WhatsApp",
+        subtitulo: "Recibe antes que nadie los lanzamientos, promociones flash y cupones exclusivos de Aura Felino.",
+        botonTexto: "Unirme al grupo",
+        enlace: "https://chat.whatsapp.com/B8P0wTmiAgREbhB9l7poZ2?s=cl&p=a&iam=2",
+        imagen: "",
+        productoImagen: "Logo.jpeg",
+        gradiente: "from-emerald-50 via-crema-50 to-rosa-100"
+      },
+      {
+        id: 2,
+        etiqueta: "Geles PocketBac",
+        titulo: "Nuevos Aromas en Geles Antibacteriales",
+        subtitulo: "24 geles PocketBac de 29 ml a solo $60 MXN cada uno. Elige tu aroma favorito.",
+        botonTexto: "Ver geles",
+        enlace: "#catalogo",
+        imagen: "",
+        productoImagen: "fotos de productos/WhatsApp Image 2026-12-29 at 19.27.38.jpeg",
+        gradiente: "from-rosa-100 via-rosa-50 to-crema-100"
+      },
+      {
+        id: 3,
+        etiqueta: "Mayoreo $500 MXN",
+        titulo: "Precios de mayoreo desde $500 MXN",
+        subtitulo: "Arma tu pedido mínimo de $500 MXN y aprovecha nuestros cupones especiales en días seleccionados.",
+        botonTexto: "Explorar catálogo",
+        enlace: "#catalogo",
+        imagen: "",
+        productoImagen: "fotos de productos/WhatsApp Image 2026-12-29 at 19.37.51 (2).jpeg",
+        gradiente: "from-amber-50 via-crema-50 to-rosa-50"
+      },
+      {
+        id: 4,
+        etiqueta: "Compra fácil",
+        titulo: "Envíos a todo México desde Xocempich",
+        subtitulo: "Paga sin comisiones por transferencia SPEI, Mercado Pago o efectivo en tienda.",
+        botonTexto: "Cómo comprar",
+        enlace: "#como-comprar",
+        imagen: "",
+        productoImagen: "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.49 (2).jpeg",
+        gradiente: "from-rosa-50 via-purple-50 to-crema-100"
+      }
+    ];
+
+    const CATEGORIAS_CARRUSEL = [
+      {
+        nombre: "Labios",
+        filtroCategoria: "Labios",
+        gradiente: "from-rose-100 to-rosa-200/80",
+        icono: `<svg class="w-8 h-8 text-rosa-500" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6c-2.5 0-4.5 1.8-7 1.8 1.4 3.4 4.1 6.2 7 6.2s5.6-2.8 7-6.2C16.5 7.8 14.5 6 12 6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 7.8c2.2 1.2 4.5 1.7 7 1.7s4.8-.5 7-1.7"/></svg>`
+      },
+      {
+        nombre: "Productos de temporada",
+        filtroCategoria: "Todos",
+        busqueda: "",
+        gradiente: "from-amber-100 to-rosa-100",
+        icono: `<svg class="w-8 h-8 text-dorado-600" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M18.5 16.5l.7 2 .8.3-.8.3-.7 2-.7-2-.8-.3.8-.3.7-2z"/></svg>`
+      },
+      {
+        nombre: "Cabello",
+        filtroCategoria: "Joyería y accesorios",
+        busqueda: "",
+        gradiente: "from-fuchsia-50 to-rosa-100",
+        icono: `<svg class="w-8 h-8 text-fuchsia-500" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 20c0-4 2-6 5-6s5 2 5 6"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 10a4 4 0 118 0c0 2.5-1.5 4-4 4s-4-1.5-4-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 5c1.5-1.5 4.5-1.5 6 0"/></svg>`
+      },
+      {
+        nombre: "Ojos",
+        filtroCategoria: "Pestañas",
+        gradiente: "from-purple-100 to-rosa-100",
+        icono: `<svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.8"/></svg>`
+      },
+      {
+        nombre: "Rostro",
+        filtroCategoria: "Blush",
+        gradiente: "from-orange-50 to-rosa-200/70",
+        icono: `<svg class="w-8 h-8 text-rose-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="9.2" cy="13.2" r="1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="13.2" r="1" fill="currentColor" stroke="none"/><path stroke-linecap="round" d="M10 16c.6.6 1.3.9 2 .9s1.4-.3 2-.9"/></svg>`
+      },
+      {
+        nombre: "Skincare",
+        filtroCategoria: "Skin care",
+        gradiente: "from-emerald-50 to-teal-100",
+        icono: `<svg class="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3s6 6.2 6 10.5a6 6 0 11-12 0C6 9.2 12 3 12 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.5 14.5a2.8 2.8 0 002.5 2"/></svg>`
+      }
+    ];
+
+    // Porcentajes permitidos para cupones (aleatorios entre 20% y 30%, nunca llegando al 50%)
+    const PORCENTAJES_CUPON = [20, 22, 25, 28, 30];
+
+    // Cupones de días especiales (solo el administrador puede activarlos o desactivarlos)
+    const CUPONES_BASE = [
+      { codigo: "SANVALENTIN", evento: "San Valentín", descuento: 20, activo: false },
+      { codigo: "MUJERFELINA", evento: "Día de la Mujer", descuento: 25, activo: false },
+      { codigo: "DIAMADRES", evento: "Día de las Madres", descuento: 30, activo: false },
+      { codigo: "ANIVERSARIO", evento: "Aniversario Aura Felino", descuento: 20, activo: false },
+      { codigo: "HOTFELINO", evento: "Oferta Flash / Día Especial", descuento: 30, activo: false },
+      { codigo: "BUENFIN", evento: "Buen Fin", descuento: 28, activo: false },
+      { codigo: "NAVIDADAF", evento: "Navidad Aura Felino", descuento: 25, activo: false },
+      { codigo: "SORPRESAAF", evento: "Cupón Sorpresa", descuento: 22, activo: false }
+    ];
+
+    const CATEGORIAS = [
+      "Labios",
+      "Geles",
+      "Portageles",
+      "Skin care",
+      "Blush",
+      "Bolsas y carteras",
+      "Polvo",
+      "Pestañas",
+      "Joyería y accesorios",
+      "Cejas",
+      "Ropa",
+      "Bases de maquillaje y correctores",
+      "Primer",
+      "Velas aromáticas",
+      "Jabones de manos",
+      "Mayoreo"
+    ];
+
+    // Catálogo de respaldo (se usa si se abre localmente sin servidor; en GitHub Pages se lee productos.json)
+    const PRODUCTOS_BASE = [
+      {
+        "id": 101,
+        "nombre": "Gel Black Cherry Merlot",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: cereza negra madura, frambuesa dulce y un toque sofisticado de merlot.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.27.38.jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#d96ab2"
+          }
+        ]
+      },
+      {
+        "id": 102,
+        "nombre": "Gel In the Stars",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: flor de estrella, sándalo, tangelo azucarado, agarwood blanco y ámbar radiante.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.37.50.jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#e8c882"
+          }
+        ]
+      },
+      {
+        "id": 103,
+        "nombre": "Gel Mahogany Teakwood",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: caoba intensa, madera de teca negra, roble oscuro y un toque fresco de lavanda.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.37.51.jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#7f8da3"
+          }
+        ]
+      },
+      {
+        "id": 104,
+        "nombre": "Gel Pink Peach Blossom",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: durazno jugoso, flor de magnolia y pétalos de peonía fresca.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.37.51 (1).jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#f0857e"
+          }
+        ]
+      },
+      {
+        "id": 105,
+        "nombre": "Gel A Thousand Wishes",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: prosecco rosado, membrillo brillante, peonías cristalinas, ámbar dorado y amaretto.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.37.51 (2).jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#b4559a"
+          }
+        ]
+      },
+      {
+        "id": 106,
+        "nombre": "Gel Eucalyptus + Spearmint",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac Aromatherapy 29 ml. Aroma: aceite esencial de eucalipto aclarante y hierbabuena refrescante.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.37.52.jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#7db89b"
+          }
+        ]
+      },
+      {
+        "id": 107,
+        "nombre": "Gel Snowy Peach Berry",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: durazno dulce nevado, arándanos agrios y flores frescas de invierno.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.37.52 (1).jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#c8866b"
+          }
+        ]
+      },
+      {
+        "id": 108,
+        "nombre": "Gel Fresh Rainfall",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: lluvia fresca de otoño, hojas de cítricos, bambú y aire limpio.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.37.52 (2).jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#7b93ba"
+          }
+        ]
+      },
+      {
+        "id": 109,
+        "nombre": "Gel Strawberry Snowflakes",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: fresas jugosas, crema batida dulce y bergamota helada.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.37.52 (3).jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#e8789e"
+          }
+        ]
+      },
+      {
+        "id": 110,
+        "nombre": "Gel Fresh Sparkling Snow",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: pera helada, melón dulce, manzana de invierno y almizcle suave.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.39.56.jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#7fb1d3"
+          }
+        ]
+      },
+      {
+        "id": 111,
+        "nombre": "Gel Midnight Rouge",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: frambuesa oscura, rosas aterciopeladas, vainilla cálida y almizcle sensual.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.39.56 (1).jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#7f3348"
+          }
+        ]
+      },
+      {
+        "id": 112,
+        "nombre": "Gel Chilled Lemon Frost",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: ralladura de limón helado, menta fresca y azúcar cristalizada.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.39.56 (2).jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#d9bd68"
+          }
+        ]
+      },
+      {
+        "id": 113,
+        "nombre": "Gel Jack Skellington",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac edición especial 29 ml. Aroma: frutos oscuros misteriosos, bergamota y madera de cedro suave.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.48.jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#2b2b2b"
+          }
+        ]
+      },
+      {
+        "id": 114,
+        "nombre": "Gel Pumpkin Apple",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: manzana roja Delicious, calabaza otoñal, clavo fresco y canela cálida.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.48 (1).jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#b83531"
+          }
+        ]
+      },
+      {
+        "id": 115,
+        "nombre": "Gel Cotton Candy Cobwebs",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: algodón de azúcar hilado, bayas azules dulces y vainilla cremosa.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.49.jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#6c86c9"
+          }
+        ]
+      },
+      {
+        "id": 116,
+        "nombre": "Gel Frozen Lake",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: hojas de lavanda helada, eucalipto fresco y bayas de enebro.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.49 (1).jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#4f6fd4"
+          }
+        ]
+      },
+      {
+        "id": 117,
+        "nombre": "Gel Japanese Cherry Blossom",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: flor de cerezo japonesa, pera asiática, pétalos de mimosa y sándalo dulce.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.49 (2).jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#b32436"
+          }
+        ]
+      },
+      {
+        "id": 118,
+        "nombre": "Gel Bright Christmas Morning",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: bayas rojas maduras, naranja sanguina brillante y manzana crujiente.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.49 (3).jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#e87e9e"
+          }
+        ]
+      },
+      {
+        "id": 119,
+        "nombre": "Gel Iced Lemon Pound Cake",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: glaseado dulce de limón, pastel de mantequilla recién horneado y vainilla.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.49 (4).jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#f2ca4b"
+          }
+        ]
+      },
+      {
+        "id": 120,
+        "nombre": "Gel White Pumpkin",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: calabaza blanca especiada, canela otoñal, clavo dulce y caramelo suave.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.50 (2).jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#d978a1"
+          }
+        ]
+      },
+      {
+        "id": 121,
+        "nombre": "Gel Honeycrisp Hayride",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: manzana Honeycrisp dulce, especias de otoño y aire fresco del campo.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.50 (3).jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#d99d2b"
+          }
+        ]
+      },
+      {
+        "id": 122,
+        "nombre": "Gel Gummi Snacks",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: gomitas frutales dulces, manzana verde ácida y notas azucaradas.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.50 (4).jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#6cb33d"
+          }
+        ]
+      },
+      {
+        "id": 123,
+        "nombre": "Gel Chilled Lemon Frost",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: ralladura de limón helado, menta fresca y azúcar cristalizada.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.50.jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#d9bd68"
+          }
+        ]
+      },
+      {
+        "id": 124,
+        "nombre": "Gel Midnight Rouge",
+        "categoria": "Geles",
+        "precio": 60,
+        "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: frambuesa oscura, rosas aterciopeladas, vainilla cálida y almizcle sensual.",
+        "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.50 (1).jpeg",
+        "tonos": [
+          {
+            "nombre": "29 ml",
+            "hex": "#7f3348"
+          }
+        ]
+      }
+    ];
+
+    // Estado de la aplicación
+    let PRODUCTOS = [...PRODUCTOS_BASE];
+    let CUPONES = CUPONES_BASE.map(c => ({ ...c }));
+    let cuponAplicado = null;
+    let ANUNCIO_ACTUAL = ANUNCIO_BASE;
+    let BANNERS = BANNERS_BASE.map(b => ({ ...b }));
+    let bannerActualIdx = 0;
+    let bannerTimer = null;
+    let carrito = [];
+    let categoriaActiva = "Todos";
+    let textoBusqueda = "";
+    let ultimoResumenWA = "";
+    let esAdmin = false;
+    const tonosSeleccionados = {};
+
+    async function cargarCupones() {
+      try {
+        const draft = JSON.parse(localStorage.getItem(STORAGE_COUPONS_KEY));
+        if (Array.isArray(draft) && draft.length > 0) {
+          CUPONES = draft;
+        } else {
+          const resp = await fetch('cupones.json', { cache: 'no-store' });
+          if (resp.ok) {
+            const data = await resp.json();
+            if (Array.isArray(data) && data.length > 0) {
+              CUPONES = data;
+            }
+          }
+        }
+      } catch (e) {
+        // Si se abre con file:// sin servidor, usa CUPONES_BASE
+      }
+
+      try {
+        const guardado = localStorage.getItem(STORAGE_APPLIED_COUPON_KEY);
+        if (guardado) {
+          const encontrado = CUPONES.find(c => c.codigo === guardado && c.activo === true);
+          cuponAplicado = encontrado || null;
+          if (!cuponAplicado) localStorage.removeItem(STORAGE_APPLIED_COUPON_KEY);
+        }
+      } catch (e) {}
+    }
+
+    async function cargarBanners() {
+      try {
+        const draft = JSON.parse(localStorage.getItem(STORAGE_BANNERS_KEY));
+        if (draft && typeof draft === 'object') {
+          if (typeof draft.anuncio === 'string') ANUNCIO_ACTUAL = draft.anuncio;
+          if (Array.isArray(draft.banners) && draft.banners.length > 0) {
+            BANNERS = draft.banners;
+            return;
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const resp = await fetch('banners.json', { cache: 'no-store' });
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data && typeof data === 'object') {
+            if (typeof data.anuncio === 'string') ANUNCIO_ACTUAL = data.anuncio;
+            if (Array.isArray(data.banners) && data.banners.length > 0) {
+              BANNERS = data.banners;
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    function guardarBanners() {
+      try {
+        localStorage.setItem(STORAGE_BANNERS_KEY, JSON.stringify({
+          anuncio: ANUNCIO_ACTUAL,
+          banners: BANNERS
+        }));
+      } catch (e) {}
+    }
+
+    function renderizarAnuncio() {
+      const el = document.getElementById('announcement-bar-text');
+      if (el) el.textContent = ANUNCIO_ACTUAL || ANUNCIO_BASE;
+    }
+
+    function renderizarBanners() {
+      const track = document.getElementById('hero-slider-track');
+      const dots = document.getElementById('hero-slider-dots');
+      if (!track || !dots) return;
+
+      if (BANNERS.length === 0) {
+        BANNERS = BANNERS_BASE.map(b => ({ ...b }));
+      }
+      if (bannerActualIdx >= BANNERS.length) bannerActualIdx = 0;
+
+      track.innerHTML = BANNERS.map(b => {
+        const enlace = (b.enlace || '#catalogo').trim();
+        const esExterno = enlace.startsWith('http://') || enlace.startsWith('https://');
+        const targetAttr = esExterno ? 'target="_blank" rel="noopener noreferrer"' : '';
+        const grad = b.gradiente || 'from-rosa-100 via-rosa-50 to-crema-100';
+        const imgSrc = b.imagen ? b.imagen : (b.productoImagen || '');
+        const fallbackSVG = crearPlaceholderSVG(b.titulo || 'Aura Felino');
+
+        // Si el usuario subió una imagen personalizada completa, se muestra de fondo con texto superpuesto elegante
+        if (b.imagen) {
+          return `
+            <a href="${enlace}" ${targetAttr} class="w-full shrink-0 relative min-h-[210px] sm:min-h-[300px] lg:min-h-[340px] flex items-center bg-gradient-to-r ${grad} overflow-hidden">
+              <img src="${b.imagen}" alt="${b.titulo}" onerror="this.style.display='none';" class="absolute inset-0 w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-r from-neutral-900/60 via-neutral-900/25 to-transparent"></div>
+              <div class="relative z-10 max-w-xl px-6 sm:px-12 py-8 text-white">
+                ${b.etiqueta ? `<span class="inline-block px-3 py-1 rounded-full bg-white/90 text-dorado-600 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-3 shadow-sm">${b.etiqueta}</span>` : ''}
+                <h2 class="font-serif-title text-2xl sm:text-4xl font-bold leading-tight drop-shadow">${b.titulo}</h2>
+                ${b.subtitulo ? `<p class="mt-2 text-xs sm:text-sm text-white/90 leading-relaxed max-w-md">${b.subtitulo}</p>` : ''}
+                ${b.botonTexto ? `<span class="mt-4 inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-white text-neutral-900 text-xs sm:text-sm font-semibold shadow-md">${b.botonTexto} →</span>` : ''}
+              </div>
+            </a>
+          `;
+        }
+
+        // Diseño promocional moderno usando fotos de productos existentes
+        return `
+          <a href="${enlace}" ${targetAttr} class="w-full shrink-0 relative min-h-[210px] sm:min-h-[300px] lg:min-h-[340px] flex items-center justify-between gap-4 bg-gradient-to-r ${grad} px-6 sm:px-12 py-7 sm:py-10 overflow-hidden">
+            <div class="absolute -top-16 -left-16 w-56 h-56 rounded-full bg-white/40 blur-2xl pointer-events-none"></div>
+            <div class="relative z-10 flex-1 max-w-lg">
+              ${b.etiqueta ? `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/85 border border-dorado-400/40 text-dorado-600 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-2.5 shadow-sm">✦ ${b.etiqueta}</span>` : ''}
+              <h2 class="font-serif-title text-xl sm:text-3xl lg:text-4xl font-bold text-neutral-900 leading-tight">${b.titulo}</h2>
+              ${b.subtitulo ? `<p class="mt-2 text-xs sm:text-sm text-neutral-600 leading-relaxed">${b.subtitulo}</p>` : ''}
+              ${b.botonTexto ? `<span class="mt-4 inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-neutral-900 hover:bg-rosa-500 text-white text-xs sm:text-sm font-semibold shadow-md transition">${b.botonTexto} →</span>` : ''}
+            </div>
+            ${imgSrc ? `
+              <div class="relative z-10 hidden sm:flex shrink-0 w-44 h-44 lg:w-56 lg:h-56 rounded-3xl overflow-hidden border-2 border-white shadow-xl bg-white rotate-2">
+                <img src="${imgSrc}" alt="${b.titulo}" onerror="this.onerror=null; this.src='${fallbackSVG}';" class="w-full h-full object-cover" />
+              </div>
+            ` : ''}
+          </a>
+        `;
+      }).join('');
+
+      dots.innerHTML = BANNERS.map((_, i) => `
+        <button
+          type="button"
+          onclick="irABanner(${i})"
+          aria-label="Ir al banner ${i + 1}"
+          class="h-2 rounded-full transition-all ${i === bannerActualIdx ? 'w-6 bg-neutral-900' : 'w-2 bg-neutral-900/30 hover:bg-neutral-900/50'}"
+        ></button>
+      `).join('');
+
+      track.style.transform = `translateX(-${bannerActualIdx * 100}%)`;
+    }
+
+    function irABanner(idx) {
+      if (BANNERS.length === 0) return;
+      bannerActualIdx = (idx + BANNERS.length) % BANNERS.length;
+      const track = document.getElementById('hero-slider-track');
+      if (track) track.style.transform = `translateX(-${bannerActualIdx * 100}%)`;
+      const dots = document.querySelectorAll('#hero-slider-dots button');
+      dots.forEach((d, i) => {
+        d.className = i === bannerActualIdx
+          ? 'h-2 w-6 rounded-full transition-all bg-neutral-900'
+          : 'h-2 w-2 rounded-full transition-all bg-neutral-900/30 hover:bg-neutral-900/50';
+      });
+      reiniciarAutoSlide();
+    }
+
+    function reiniciarAutoSlide() {
+      clearInterval(bannerTimer);
+      if (BANNERS.length > 1) {
+        bannerTimer = setInterval(() => {
+          irABanner(bannerActualIdx + 1);
+        }, 4000);
+      }
+    }
+
+    function inicializarSwipeBanners() {
+      const wrapper = document.getElementById('hero-slider-wrapper');
+      if (!wrapper) return;
+      let startX = 0;
+      let endX = 0;
+      wrapper.addEventListener('touchstart', (e) => {
+        startX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      wrapper.addEventListener('touchend', (e) => {
+        endX = e.changedTouches[0].screenX;
+        const diff = startX - endX;
+        if (Math.abs(diff) > 40) {
+          if (diff > 0) irABanner(bannerActualIdx + 1);
+          else irABanner(bannerActualIdx - 1);
+        }
+      }, { passive: true });
+      wrapper.addEventListener('mouseenter', () => clearInterval(bannerTimer));
+      wrapper.addEventListener('mouseleave', () => reiniciarAutoSlide());
+    }
+
+    function renderizarCarruselCategorias() {
+      const cont = document.getElementById('featured-categories-carousel');
+      if (!cont) return;
+      cont.innerHTML = CATEGORIAS_CARRUSEL.map((cat, idx) => `
+        <button
+          type="button"
+          onclick="filtrarDesdeCarrusel(${idx})"
+          class="snap-start shrink-0 w-24 sm:w-28 md:w-32 flex flex-col items-center gap-2 group text-center focus:outline-none"
+        >
+          <div class="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-3xl bg-gradient-to-br ${cat.gradiente} border border-white shadow-sm group-hover:shadow-md group-hover:-translate-y-1 transition-all flex items-center justify-center">
+            ${cat.icono}
+          </div>
+          <span class="text-xs font-semibold text-neutral-800 group-hover:text-rosa-500 leading-tight transition-colors">
+            ${cat.nombre}
+          </span>
+        </button>
+      `).join('');
+    }
+
+    window.filtrarDesdeCarrusel = function(idx) {
+      const cat = CATEGORIAS_CARRUSEL[idx];
+      if (!cat) return;
+      categoriaActiva = cat.filtroCategoria || "Todos";
+      if (typeof cat.busqueda === 'string') {
+        textoBusqueda = cat.busqueda;
+        const s1 = document.getElementById('search-input');
+        const s2 = document.getElementById('header-search-input');
+        if (s1) s1.value = textoBusqueda;
+        if (s2) s2.value = textoBusqueda;
+      }
+      renderizarFiltros();
+      renderizarProductos();
+      document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    function guardarCupones() {
+      try { localStorage.setItem(STORAGE_COUPONS_KEY, JSON.stringify(CUPONES)); } catch (e) {}
+    }
+
+    function guardarCuponAplicado() {
+      try {
+        if (cuponAplicado) {
+          localStorage.setItem(STORAGE_APPLIED_COUPON_KEY, cuponAplicado.codigo);
+        } else {
+          localStorage.removeItem(STORAGE_APPLIED_COUPON_KEY);
+        }
+      } catch (e) {}
+    }
+
+    function obtenerDescuentoAleatorio() {
+      const idx = Math.floor(Math.random() * PORCENTAJES_CUPON.length);
+      return PORCENTAJES_CUPON[idx];
+    }
+
+    function calcularSubtotal() {
+      return carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
+    }
+
+    function calcularDescuento(subtotal) {
+      if (!cuponAplicado || !cuponAplicado.activo) return 0;
+      const pct = Math.min(Number(cuponAplicado.descuento) || 0, 49);
+      return subtotal * (pct / 100);
+    }
+
+    function reiniciarTonosSeleccionados() {
+      PRODUCTOS.forEach(p => {
+        if (tonosSeleccionados[p.id] === undefined) {
+          tonosSeleccionados[p.id] = 0;
+        }
+      });
+    }
+    reiniciarTonosSeleccionados();
+
+    function formatearMXN(valor) {
+      const numero = Number(valor) || 0;
+      return `$${numero.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} MXN`;
+    }
+
+    async function cargarCatalogo() {
+      try {
+        const draft = JSON.parse(localStorage.getItem(STORAGE_CATALOG_KEY));
+        if (Array.isArray(draft) && draft.length > 0) {
+          PRODUCTOS = draft;
+          reiniciarTonosSeleccionados();
+          return;
+        }
+      } catch (e) {}
+
+      try {
+        const resp = await fetch('productos.json', { cache: 'no-store' });
+        if (resp.ok) {
+          const data = await resp.json();
+          if (Array.isArray(data) && data.length > 0) {
+            PRODUCTOS = data;
+            reiniciarTonosSeleccionados();
+          }
+        }
+      } catch (e) {
+        // Si se abre con file:// sin servidor, usa PRODUCTOS_BASE
+      }
+    }
+
+    function guardarCatalogoDraft() {
+      try {
+        localStorage.setItem(STORAGE_CATALOG_KEY, JSON.stringify(PRODUCTOS));
+      } catch (e) {}
+    }
+
+    function actualizarCamposEntrega() {
+      const radioEntrega = document.querySelector('input[name="delivery-type"]:checked');
+      const tipoEntrega = radioEntrega ? radioEntrega.value : "Entrega en tienda";
+
+      const personalWrapper = document.getElementById('personal-location-wrapper');
+      const personalInput = document.getElementById('customer-personal-location');
+      const addressWrapper = document.getElementById('address-field-wrapper');
+      const addressInput = document.getElementById('customer-address');
+      const cashOption = document.getElementById('cash-payment-option');
+      const cashRadio = cashOption.querySelector('input[type="radio"]');
+      const transferRadio = document.querySelector('input[name="payment-method"][value="Transferencia (SPEI / Mercado Pago)"]');
+      const cashNote = document.getElementById('cash-disabled-note');
+
+      if (tipoEntrega === "Entrega personal") {
+        personalWrapper.classList.remove('hidden');
+        personalInput.required = true;
+        addressWrapper.classList.add('hidden');
+        addressInput.required = false;
+      } else if (tipoEntrega === "Envío por paquetería") {
+        personalWrapper.classList.add('hidden');
+        personalInput.required = false;
+        addressWrapper.classList.remove('hidden');
+        addressInput.required = true;
+      } else {
+        personalWrapper.classList.add('hidden');
+        personalInput.required = false;
+        addressWrapper.classList.add('hidden');
+        addressInput.required = false;
+      }
+
+      if (tipoEntrega === "Envío por paquetería") {
+        cashRadio.disabled = true;
+        cashOption.classList.add('opacity-50', 'cursor-not-allowed');
+        cashNote.classList.remove('hidden');
+        if (cashRadio.checked && transferRadio) {
+          transferRadio.checked = true;
+        }
+      } else {
+        cashRadio.disabled = false;
+        cashOption.classList.remove('opacity-50', 'cursor-not-allowed');
+        cashNote.classList.add('hidden');
+      }
+    }
+
+    function cargarEstadoGuardado() {
+      try {
+        const carritoGuardado = JSON.parse(localStorage.getItem(STORAGE_CART_KEY));
+        if (Array.isArray(carritoGuardado)) carrito = carritoGuardado;
+
+        const clienteGuardado = JSON.parse(localStorage.getItem(STORAGE_USER_KEY));
+        if (clienteGuardado && typeof clienteGuardado === 'object') {
+          if (clienteGuardado.nombre) document.getElementById('customer-name').value = clienteGuardado.nombre;
+          if (clienteGuardado.telefono) document.getElementById('customer-phone').value = clienteGuardado.telefono;
+          if (clienteGuardado.lugarPersonal) document.getElementById('customer-personal-location').value = clienteGuardado.lugarPersonal;
+          if (clienteGuardado.direccion) document.getElementById('customer-address').value = clienteGuardado.direccion;
+          if (clienteGuardado.tipoEntrega) {
+            const radio = document.querySelector(`input[name="delivery-type"][value="${clienteGuardado.tipoEntrega}"]`);
+            if (radio) radio.checked = true;
+          }
+          if (clienteGuardado.formaPago) {
+            const pagoRadio = document.querySelector(`input[name="payment-method"][value="${clienteGuardado.formaPago}"]`);
+            if (pagoRadio) pagoRadio.checked = true;
+          }
+        }
+      } catch (e) {}
+      actualizarCamposEntrega();
+    }
+
+    function guardarCarrito() {
+      try { localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(carrito)); } catch (e) {}
+    }
+
+    function guardarCliente() {
+      try {
+        const tipoEntrega = document.querySelector('input[name="delivery-type"]:checked')?.value || "Entrega en tienda";
+        const formaPago = document.querySelector('input[name="payment-method"]:checked')?.value || "Transferencia (SPEI / Mercado Pago)";
+        localStorage.setItem(STORAGE_USER_KEY, JSON.stringify({
+          nombre: document.getElementById('customer-name').value.trim(),
+          telefono: document.getElementById('customer-phone').value.trim(),
+          lugarPersonal: document.getElementById('customer-personal-location').value.trim(),
+          direccion: document.getElementById('customer-address').value.trim(),
+          tipoEntrega,
+          formaPago
+        }));
+      } catch (e) {}
+    }
+
+    /**
+     * Genera un SVG Data URI elegante en tonos pastel como fallback
+     * mientras agregas tus fotos reales en la carpeta "fotos de productos/"
+     */
+    function crearPlaceholderSVG(nombreProducto) {
+      const textoSeguro = nombreProducto.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#faebee"/>
+              <stop offset="50%" stop-color="#f7f2ec"/>
+              <stop offset="100%" stop-color="#f3d1d8"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="450" fill="url(#bg)"/>
+          <circle cx="300" cy="180" r="64" fill="#ffffff" fill-opacity="0.7" stroke="#d4af37" stroke-width="2"/>
+          <text x="300" y="190" font-family="Georgia, serif" font-size="34" fill="#d4af37" text-anchor="middle">✦</text>
+          <text x="300" y="290" font-family="Georgia, serif" font-size="24" font-weight="600" fill="#2b2b2b" text-anchor="middle">${textoSeguro}</text>
+          <text x="300" y="325" font-family="sans-serif" font-size="14" fill="#888888" text-anchor="middle">Imagen de muestra</text>
+        </svg>
+      `.trim();
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    // Mostrar notificación Toast
+    let toastTimeout;
+    function mostrarToast(mensaje) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = mensaje;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // RENDERIZADO DE CATEGORÍAS Y CATÁLOGO
+    // =========================================================================
+    function renderizarFiltros() {
+      const contenedor = document.getElementById('category-filters');
+      const todas = ["Todos", ...CATEGORIAS];
+      contenedor.innerHTML = todas.map(cat => {
+        const activa = cat === categoriaActiva;
+        const clases = activa
+          ? "filter-btn active-filter px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all border border-neutral-900 bg-neutral-900 text-white shadow-sm"
+          : "filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all border border-crema-200 bg-white text-neutral-700 hover:border-rosa-300 hover:text-rosa-500";
+        return `<button type="button" data-category="${cat}" class="${clases}">${cat}</button>`;
+      }).join('');
+
+      contenedor.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          categoriaActiva = btn.dataset.category;
+          renderizarFiltros();
+          renderizarProductos();
+        });
+      });
+    }
+
+    function renderizarProductos() {
+      const grid = document.getElementById('products-grid');
+      const q = textoBusqueda.trim().toLowerCase();
+
+      const filtrados = PRODUCTOS.filter(p => {
+        const coincideCategoria = categoriaActiva === "Todos" || p.categoria === categoriaActiva;
+        if (!coincideCategoria) return false;
+        if (!q) return true;
+        const enNombre = p.nombre.toLowerCase().includes(q);
+        const enDesc = p.descripcion.toLowerCase().includes(q);
+        const enCat = p.categoria.toLowerCase().includes(q);
+        const enTono = Array.isArray(p.tonos) && p.tonos.some(t => t.nombre.toLowerCase().includes(q));
+        return enNombre || enDesc || enCat || enTono;
+      });
+
+      if (filtrados.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-14 px-4 bg-white rounded-3xl border border-crema-200">
+            <p class="font-serif-title text-xl font-semibold text-neutral-800">No encontramos productos</p>
+            <p class="text-sm text-neutral-500 mt-1">Prueba con otra categoría o limpia el buscador.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtrados.map(producto => {
+        const tonos = Array.isArray(producto.tonos) && producto.tonos.length > 0
+          ? producto.tonos
+          : [{ nombre: "Estándar", hex: null }];
+        const idxSeleccionado = Math.min(tonosSeleccionados[producto.id] || 0, tonos.length - 1);
+        const tonoActual = tonos[idxSeleccionado];
+        const fallbackSrc = crearPlaceholderSVG(producto.nombre);
+
+        const swatchesHTML = tonos.map((tono, idx) => {
+          const seleccionado = idx === idxSeleccionado;
+          if (tono.hex) {
+            return `
+              <button
+                type="button"
+                onclick="seleccionarTono(${producto.id}, ${idx})"
+                title="${tono.nombre}"
+                aria-label="Seleccionar variante ${tono.nombre}"
+                class="w-6 h-6 rounded-full border-2 transition-transform hover:scale-110 ${
+                  seleccionado ? 'border-neutral-900 scale-110 ring-2 ring-rosa-200' : 'border-white shadow-sm'
+                }"
+                style="background-color: ${tono.hex};"
+              ></button>
+            `;
+          }
+          return `
+            <button
+              type="button"
+              onclick="seleccionarTono(${producto.id}, ${idx})"
+              class="px-2.5 py-1 rounded-full text-xs font-medium border transition ${
+                seleccionado
+                  ? 'border-neutral-900 bg-neutral-900 text-white'
+                  : 'border-crema-200 bg-crema-50 text-neutral-700 hover:border-rosa-300'
+              }"
+            >${tono.nombre}</button>
+          `;
+        }).join('');
+
+        const agotado = producto.agotado === true;
+
+        return `
+          <article class="group bg-white rounded-3xl border border-crema-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+            <!-- Imagen -->
+            <div class="relative aspect-[4/3] overflow-hidden bg-white">
+              <img
+                src="${producto.imagen}"
+                alt="${producto.nombre}"
+                onerror="this.onerror=null; this.src='${fallbackSrc}';"
+                class="w-full h-full object-contain p-2 transition-transform duration-500 ${agotado ? 'opacity-50 grayscale' : 'group-hover:scale-105'}"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-semibold tracking-wider uppercase text-neutral-700 border border-crema-200 shadow-sm">
+                ${producto.categoria}
+              </span>
+              ${agotado ? `
+                <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-neutral-900/85 text-white text-[11px] font-bold uppercase tracking-wider shadow-sm">
+                  Agotado
+                </span>
+              ` : ''}
+            </div>
+
+            <!-- Contenido -->
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-start justify-between gap-2 mb-1.5">
+                <h3 class="font-serif-title text-lg font-bold text-neutral-900 leading-snug">
+                  ${producto.nombre}
+                </h3>
+                <span class="shrink-0 font-bold text-rosa-500 text-base">
+                  $${producto.precio}
+                </span>
+              </div>
+
+              <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-4 flex-1">
+                ${producto.descripcion}
+              </p>
+
+              <!-- Selector de tono/variante -->
+              <div class="mb-4">
+                <p class="text-[11px] uppercase tracking-wider text-neutral-500 font-medium mb-2">
+                  Tono / Variante: <span class="text-neutral-900 font-semibold">${tonoActual.nombre}</span>
+                </p>
+                <div class="flex flex-wrap items-center gap-2">
+                  ${swatchesHTML}
+                </div>
+              </div>
+
+              <!-- Botón agregar -->
+              <button
+                type="button"
+                ${agotado ? 'disabled' : `onclick="agregarAlCarrito(${producto.id})"`}
+                class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-sm font-semibold transition-all shadow-sm ${
+                  agotado
+                    ? 'bg-neutral-200 text-neutral-500 cursor-not-allowed'
+                    : 'bg-neutral-900 hover:bg-rosa-500 text-white active:scale-95'
+                }"
+              >
+                ${agotado ? 'Agotado' : `
+                  <svg class="w-4 h-4 text-dorado-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                  Agregar al carrito
+                `}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function seleccionarTono(productoId, indiceTono) {
+      tonosSeleccionados[productoId] = indiceTono;
+      renderizarProductos();
+    }
+
+    // =========================================================================
+    // LÓGICA DEL CARRITO
+    // =========================================================================
+    function agregarAlCarrito(productoId) {
+      const producto = PRODUCTOS.find(p => p.id === productoId);
+      if (!producto) return;
+      if (producto.agotado === true) {
+        mostrarToast("Este producto está agotado por el momento");
+        return;
+      }
+      const tonos = Array.isArray(producto.tonos) && producto.tonos.length > 0
+        ? producto.tonos
+        : [{ nombre: "Estándar", hex: null }];
+      const tono = tonos[tonosSeleccionados[productoId] || 0] || tonos[0];
+      const claveUnica = `${producto.id}-${tono.nombre}`;
+
+      const existente = carrito.find(item => item.clave === claveUnica);
+      if (existente) {
+        existente.cantidad += 1;
+      } else {
+        carrito.push({
+          clave: claveUnica,
+          id: producto.id,
+          nombre: producto.nombre,
+          tono: tono.nombre,
+          hex: tono.hex || null,
+          precio: producto.precio,
+          imagen: producto.imagen,
+          cantidad: 1
+        });
+      }
+
+      actualizarCarritoUI();
+      guardarCarrito();
+      mostrarToast(`Agregado: ${producto.nombre} (${tono.nombre})`);
+    }
+
+    function cambiarCantidad(clave, delta) {
+      const item = carrito.find(i => i.clave === clave);
+      if (!item) return;
+      item.cantidad += delta;
+      if (item.cantidad <= 0) {
+        carrito = carrito.filter(i => i.clave !== clave);
+      }
+      actualizarCarritoUI();
+      guardarCarrito();
+    }
+
+    function eliminarDelCarrito(clave) {
+      carrito = carrito.filter(i => i.clave !== clave);
+      actualizarCarritoUI();
+      guardarCarrito();
+    }
+
+    function calcularTotal() {
+      const subtotal = calcularSubtotal();
+      return Math.max(0, subtotal - calcularDescuento(subtotal));
+    }
+
+    function actualizarCarritoUI() {
+      const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+      const subtotal = calcularSubtotal();
+      const descuento = calcularDescuento(subtotal);
+      const totalPrecio = Math.max(0, subtotal - descuento);
+
+      document.getElementById('cart-count-badge').textContent = totalItems;
+      document.getElementById('cart-subtotal').textContent = formatearMXN(subtotal);
+      document.getElementById('cart-total').textContent = formatearMXN(totalPrecio);
+
+      const discountRow = document.getElementById('cart-discount-row');
+      const discountLabel = document.getElementById('cart-discount-label');
+      const discountEl = document.getElementById('cart-discount');
+      const couponSection = document.getElementById('coupon-section');
+      const appliedBadge = document.getElementById('applied-coupon-badge');
+      const appliedText = document.getElementById('applied-coupon-text');
+
+      if (cuponAplicado && cuponAplicado.activo && descuento > 0) {
+        discountRow.classList.remove('hidden');
+        discountRow.classList.add('flex');
+        discountLabel.textContent = `Descuento (${cuponAplicado.codigo} -${cuponAplicado.descuento}%)`;
+        discountEl.textContent = `-${formatearMXN(descuento)}`;
+        appliedBadge.classList.remove('hidden');
+        appliedBadge.classList.add('flex');
+        appliedText.textContent = `Cupón ${cuponAplicado.codigo} aplicado (-${cuponAplicado.descuento}%)`;
+      } else {
+        discountRow.classList.add('hidden');
+        discountRow.classList.remove('flex');
+        appliedBadge.classList.add('hidden');
+        appliedBadge.classList.remove('flex');
+      }
+
+      const container = document.getElementById('cart-items-container');
+      const formSection = document.getElementById('customer-form-section');
+      const finalizeBtn = document.getElementById('finalize-order-btn');
+
+      if (carrito.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-rosa-50 flex items-center justify-center text-rosa-300 text-2xl">
+              ✦
+            </div>
+            <p class="font-medium text-neutral-700">Tu carrito está vacío</p>
+            <p class="text-xs text-neutral-500 mt-1">Agrega tus productos favoritos para comenzar tu pedido.</p>
+          </div>
+        `;
+        formSection.classList.add('hidden');
+        couponSection.classList.add('hidden');
+        finalizeBtn.disabled = true;
+        return;
+      }
+
+      formSection.classList.remove('hidden');
+      couponSection.classList.remove('hidden');
+      finalizeBtn.disabled = false;
+
+      container.innerHTML = carrito.map(item => {
+        const fallbackSrc = crearPlaceholderSVG(item.nombre);
+        const claveEscapada = item.clave.replace(/'/g, "\\'");
+        const colorDot = item.hex
+          ? `<span class="inline-block w-2.5 h-2.5 rounded-full border border-neutral-300" style="background-color: ${item.hex}"></span>`
+          : '';
+        return `
+          <div class="flex gap-3 p-3 rounded-2xl border border-crema-200 bg-crema-50/60">
+            <img
+              src="${item.imagen}"
+              alt="${item.nombre}"
+              onerror="this.onerror=null; this.src='${fallbackSrc}';"
+              class="w-16 h-16 rounded-xl object-cover shrink-0 border border-crema-200"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="text-sm font-semibold text-neutral-900 truncate">${item.nombre}</h4>
+                <button
+                  type="button"
+                  onclick="eliminarDelCarrito('${claveEscapada}')"
+                  aria-label="Eliminar ${item.nombre}"
+                  class="text-neutral-400 hover:text-red-500 transition shrink-0"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+              <p class="text-xs text-neutral-500 flex items-center gap-1.5 mt-0.5">
+                ${colorDot}
+                ${item.tono}
+              </p>
+              <div class="flex items-center justify-between mt-2">
+                <div class="inline-flex items-center border border-crema-200 bg-white rounded-full overflow-hidden">
+                  <button type="button" onclick="cambiarCantidad('${claveEscapada}', -1)" class="px-2.5 py-0.5 text-neutral-600 hover:bg-rosa-50 text-sm font-bold">-</button>
+                  <span class="px-2 text-xs font-semibold text-neutral-900">${item.cantidad}</span>
+                  <button type="button" onclick="cambiarCantidad('${claveEscapada}', 1)" class="px-2.5 py-0.5 text-neutral-600 hover:bg-rosa-50 text-sm font-bold">+</button>
+                </div>
+                <span class="text-sm font-bold text-neutral-900">
+                  $${(item.precio * item.cantidad).toLocaleString('es-MX')} MXN
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Abrir / cerrar Drawer
+    function abrirCarrito() {
+      document.getElementById('cart-overlay').classList.remove('hidden');
+      document.getElementById('cart-drawer').classList.remove('translate-x-full');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarCarrito() {
+      document.getElementById('cart-overlay').classList.add('hidden');
+      document.getElementById('cart-drawer').classList.add('translate-x-full');
+      document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // MODAL DE FINALIZAR COMPRA Y WHATSAPP
+    // =========================================================================
+    let ultimoPedidoTicket = null;
+
+    function generarFolio() {
+      const num = Math.floor(100000 + Math.random() * 900000);
+      return `AF-${num}`;
+    }
+
+    function dibujarTicketCanvas(pedido, logoImg) {
+      const width = 760;
+      const lineHeight = 32;
+      const itemsHeight = Math.max(1, pedido.items.length) * lineHeight;
+      const hasDiscount = pedido.descuento > 0;
+      const hasDetalleEntrega = Boolean(pedido.detalleEntrega);
+      const height = 560 + itemsHeight + (hasDiscount ? 30 : 0) + (hasDetalleEntrega ? 26 : 0);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      // Fondo rosita pastel degradado
+      const bg = ctx.createLinearGradient(0, 0, width, height);
+      bg.addColorStop(0, '#fdeaf0');
+      bg.addColorStop(0.5, '#fdf6f7');
+      bg.addColorStop(1, '#f8dce5');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, width, height);
+
+      // Decoración sutil de círculos pastel
+      ctx.fillStyle = 'rgba(232, 170, 184, 0.22)';
+      ctx.beginPath(); ctx.arc(60, 70, 90, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(width - 50, height - 60, 110, 0, Math.PI * 2); ctx.fill();
+
+      // Tarjeta blanca del ticket
+      const cardX = 48, cardY = 42, cardW = width - 96, cardH = height - 84;
+      const radius = 28;
+      ctx.save();
+      ctx.shadowColor = 'rgba(196, 91, 116, 0.14)';
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 8;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(cardX + radius, cardY);
+      ctx.lineTo(cardX + cardW - radius, cardY);
+      ctx.quadraticCurveTo(cardX + cardW, cardY, cardX + cardW, cardY + radius);
+      ctx.lineTo(cardX + cardW, cardY + cardH - radius);
+      ctx.quadraticCurveTo(cardX + cardW, cardY + cardH, cardX + cardW - radius, cardY + cardH);
+      ctx.lineTo(cardX + radius, cardY + cardH);
+      ctx.quadraticCurveTo(cardX, cardY + cardH, cardX, cardY + cardH - radius);
+      ctx.lineTo(cardX, cardY + radius);
+      ctx.quadraticCurveTo(cardX, cardY, cardX + radius, cardY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Borde sutil rosado-dorado
+      ctx.strokeStyle = '#e8aab8';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      let y = cardY + 34;
+
+      // Logo circular de Aura Felino centrado
+      const logoR = 44;
+      const cx = width / 2;
+      if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, y + logoR, logoR, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(logoImg, cx - logoR, y, logoR * 2, logoR * 2);
+        ctx.restore();
+      }
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(cx, y + logoR, logoR + 2, 0, Math.PI * 2);
+      ctx.stroke();
+
+      y += logoR * 2 + 34;
+
+      // Título y slogan
+      ctx.fillStyle = '#1f1f1f';
+      ctx.font = 'bold 30px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Aura Felino', cx, y);
+      y += 22;
+
+      ctx.fillStyle = '#c45b74';
+      ctx.font = 'italic 13px Georgia, serif';
+      ctx.fillText('Donde la elegancia felina se convierte en tu estilo de vida', cx, y);
+      y += 22;
+
+      ctx.fillStyle = '#6b6b6b';
+      ctx.font = '12px Inter, Arial, sans-serif';
+      ctx.fillText('Xocempich, Yucatán · C.P. 97666 · Envíos a todo México', cx, y);
+      y += 24;
+
+      // Línea punteada
+      const drawDashed = (lineY) => {
+        ctx.save();
+        ctx.setLineDash([6, 5]);
+        ctx.strokeStyle = '#e8aab8';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(cardX + 32, lineY);
+        ctx.lineTo(cardX + cardW - 32, lineY);
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      drawDashed(y);
+      y += 28;
+
+      // Etiqueta Ticket
+      ctx.fillStyle = '#c45b74';
+      ctx.font = 'bold 12px Inter, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`✦  TICKET DE COMPRA · ${pedido.folio}  ✦`, cx, y);
+      y += 26;
+
+      // Datos del pedido
+      const leftX = cardX + 36;
+      const rightX = cardX + cardW - 36;
+      ctx.textAlign = 'left';
+      const drawMeta = (label, val) => {
+        ctx.fillStyle = '#777777';
+        ctx.font = '13px Inter, Arial, sans-serif';
+        ctx.fillText(label, leftX, y);
+        ctx.fillStyle = '#1f1f1f';
+        ctx.font = '600 13px Inter, Arial, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(String(val).slice(0, 44), rightX, y);
+        ctx.textAlign = 'left';
+        y += 24;
+      };
+
+      drawMeta('Fecha:', pedido.fecha);
+      drawMeta('Cliente:', pedido.nombre);
+      drawMeta('Teléfono:', pedido.telefono);
+      drawMeta('Entrega:', pedido.tipoEntrega);
+      if (hasDetalleEntrega) {
+        drawMeta('Lugar / Dirección:', pedido.detalleEntrega);
+      }
+      drawMeta('Forma de pago:', pedido.formaPago);
+
+      y += 4;
+      drawDashed(y);
+      y += 24;
+
+      // Encabezado de tabla
+      ctx.fillStyle = '#c45b74';
+      ctx.font = 'bold 12px Inter, Arial, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('PRODUCTO', leftX, y);
+      ctx.textAlign = 'right';
+      ctx.fillText('IMPORTE', rightX, y);
+      y += 22;
+
+      // Productos
+      pedido.items.forEach(item => {
+        const label = `${item.cantidad}x ${item.nombre} (${item.tono})`;
+        const price = `$${(item.precio * item.cantidad).toLocaleString('es-MX', { minimumFractionDigits: 2 })} MXN`;
+        ctx.fillStyle = '#262626';
+        ctx.font = '13px Inter, Arial, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(label.length > 44 ? label.slice(0, 41) + '...' : label, leftX, y);
+        ctx.font = '600 13px Inter, Arial, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(price, rightX, y);
+        y += lineHeight;
+      });
+
+      y += 6;
+      // Caja rosita de totales
+      const boxH = hasDiscount ? 96 : 68;
+      ctx.fillStyle = '#fdf6f7';
+      ctx.strokeStyle = '#f3d1d8';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(cardX + 28, y, cardW - 56, boxH, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      let ty = y + 26;
+      ctx.fillStyle = '#666666';
+      ctx.font = '13px Inter, Arial, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Subtotal', leftX + 10, ty);
+      ctx.textAlign = 'right';
+      ctx.fillText(formatearMXN(pedido.subtotal), rightX - 10, ty);
+      ty += 24;
+
+      if (hasDiscount) {
+        ctx.fillStyle = '#047857';
+        ctx.font = '600 13px Inter, Arial, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`Cupón ${pedido.cuponCodigo} (-${pedido.cuponPct}%)`, leftX + 10, ty);
+        ctx.textAlign = 'right';
+        ctx.fillText(`-${formatearMXN(pedido.descuento)}`, rightX - 10, ty);
+        ty += 26;
+      }
+
+      ctx.fillStyle = '#1f1f1f';
+      ctx.font = 'bold 17px Georgia, serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('TOTAL A PAGAR', leftX + 10, ty + 2);
+      ctx.fillStyle = '#c45b74';
+      ctx.textAlign = 'right';
+      ctx.fillText(formatearMXN(pedido.total), rightX - 10, ty + 2);
+
+      y += boxH + 34;
+
+      // Pie de página cute y profesional
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#c45b74';
+      ctx.font = 'bold 14px Georgia, serif';
+      ctx.fillText('¡Gracias por tu compra en Aura Felino! ✦', cx, y);
+      y += 22;
+      ctx.fillStyle = '#666666';
+      ctx.font = '12px Inter, Arial, sans-serif';
+      ctx.fillText('Envía tu comprobante de pago por WhatsApp: +52 985 593 4185', cx, y);
+
+      return canvas;
+    }
+
+    function descargarTicketCompra() {
+      if (!ultimoPedidoTicket) {
+        mostrarToast("Primero finaliza tu compra para generar el ticket");
+        return;
+      }
+      const ejecutarDescarga = (img) => {
+        try {
+          const canvas = dibujarTicketCanvas(ultimoPedidoTicket, img);
+          const dataUrl = canvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = dataUrl;
+          a.download = `ticket-aura-felino-${ultimoPedidoTicket.folio}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          mostrarToast("¡Ticket de compra descargado!");
+        } catch (err) {
+          // Si file:// bloquea el canvas por CORS al dibujar Logo.jpeg, reintentar sin imagen
+          if (img) {
+            ejecutarDescarga(null);
+          } else {
+            mostrarToast("No se pudo descargar el ticket");
+          }
+        }
+      };
+
+      const logo = new Image();
+      logo.onload = () => ejecutarDescarga(logo);
+      logo.onerror = () => ejecutarDescarga(null);
+      logo.src = LOGO_DATA_URI;
+    }
+
+    function abrirModalPago() {
+      const errorMsg = document.getElementById('form-error-msg');
+      errorMsg.classList.add('hidden');
+
+      if (carrito.length === 0) return;
+
+      const nombre = document.getElementById('customer-name').value.trim();
+      const telefono = document.getElementById('customer-phone').value.replace(/\D/g, '');
+      const radioEntrega = document.querySelector('input[name="delivery-type"]:checked');
+      const tipoEntrega = radioEntrega ? radioEntrega.value : "Entrega en tienda";
+      const lugarPersonal = document.getElementById('customer-personal-location').value.trim();
+      const direccion = document.getElementById('customer-address').value.trim();
+      const radioPago = document.querySelector('input[name="payment-method"]:checked');
+      const formaPago = radioPago ? radioPago.value : "Transferencia (SPEI / Mercado Pago)";
+
+      // Validaciones
+      if (!nombre || telefono.length !== 10) {
+        errorMsg.textContent = "Por favor escribe tu nombre y un teléfono válido de 10 dígitos.";
+        errorMsg.classList.remove('hidden');
+        return;
+      }
+      if (tipoEntrega === "Entrega personal" && !lugarPersonal) {
+        errorMsg.textContent = "Por favor especifica de dónde eres o el lugar de entrega personal.";
+        errorMsg.classList.remove('hidden');
+        return;
+      }
+      if (tipoEntrega === "Envío por paquetería" && !direccion) {
+        errorMsg.textContent = "Por favor ingresa tu dirección completa para el envío por paquetería.";
+        errorMsg.classList.remove('hidden');
+        return;
+      }
+
+      const subtotal = calcularSubtotal();
+      const descuento = calcularDescuento(subtotal);
+      const total = Math.max(0, subtotal - descuento);
+
+      // Llenar resumen en el modal
+      const summaryDiv = document.getElementById('modal-order-summary');
+      const lineaDescuentoModal = (cuponAplicado && cuponAplicado.activo && descuento > 0)
+        ? `<div class="flex justify-between gap-2 text-emerald-700 font-semibold pt-1 border-t border-crema-200/70">
+             <span>Cupón ${cuponAplicado.codigo} (-${cuponAplicado.descuento}%)</span>
+             <span class="shrink-0">-${formatearMXN(descuento)}</span>
+           </div>`
+        : '';
+
+      summaryDiv.innerHTML = carrito.map(item => `
+        <div class="flex justify-between gap-2">
+          <span>${item.cantidad}x ${item.nombre} (${item.tono})</span>
+          <span class="font-medium shrink-0">$${(item.precio * item.cantidad).toLocaleString('es-MX')}</span>
+        </div>
+      `).join('') + lineaDescuentoModal;
+
+      const modalCouponBadge = document.getElementById('modal-applied-coupon-badge');
+      const modalCouponText = document.getElementById('modal-applied-coupon-text');
+      const modalCouponError = document.getElementById('modal-coupon-error-msg');
+      if (modalCouponError) modalCouponError.classList.add('hidden');
+      if (modalCouponBadge && modalCouponText) {
+        if (cuponAplicado && cuponAplicado.activo && descuento > 0) {
+          modalCouponBadge.classList.remove('hidden');
+          modalCouponBadge.classList.add('flex');
+          modalCouponText.textContent = `Cupón ${cuponAplicado.codigo} aplicado (-${cuponAplicado.descuento}%)`;
+        } else {
+          modalCouponBadge.classList.add('hidden');
+          modalCouponBadge.classList.remove('flex');
+        }
+      }
+
+      document.getElementById('modal-order-total').textContent = formatearMXN(total);
+      document.getElementById('modal-clabe-text').textContent = CLABE_SPEI;
+      document.getElementById('modal-alias-text').textContent = ALIAS_MP;
+
+      // Mostrar u ocultar datos bancarios según forma de pago
+      const transferBox = document.getElementById('payment-transfer-box');
+      const cashBox = document.getElementById('payment-cash-box');
+      if (formaPago === "Efectivo") {
+        transferBox.classList.add('hidden');
+        cashBox.classList.remove('hidden');
+      } else {
+        transferBox.classList.remove('hidden');
+        cashBox.classList.add('hidden');
+      }
+
+      // Construir mensaje prellenado para WhatsApp
+      const listaTexto = carrito
+        .map(item => `• ${item.cantidad}x ${item.nombre} (${item.tono}) - $${(item.precio * item.cantidad).toLocaleString('es-MX')} MXN`)
+        .join('\n');
+
+      let infoEntrega = "Entrega en tienda";
+      if (tipoEntrega === "Entrega personal") {
+        infoEntrega = `Entrega personal\nZona / Lugar: ${lugarPersonal}`;
+      } else if (tipoEntrega === "Envío por paquetería") {
+        infoEntrega = `Envío por paquetería\nDirección: ${direccion}`;
+      }
+
+      const notaPago = formaPago === "Efectivo"
+        ? "Pagaré en efectivo al momento de la entrega. ¡Gracias!"
+        : "Enseguida adjunto la captura de mi transferencia bancaria (SPEI / Mercado Pago). ¡Gracias!";
+
+      const lineaDescuentoWA = (cuponAplicado && cuponAplicado.activo && descuento > 0)
+        ? `Subtotal: ${formatearMXN(subtotal)}\nCupón aplicado: ${cuponAplicado.codigo} (-${cuponAplicado.descuento}%) → -${formatearMXN(descuento)}\n`
+        : '';
+
+      const mensajeWA =
+`¡Hola! Quiero confirmar mi pedido en *${NOMBRE_TIENDA}* ✨
+
+*Datos del cliente:*
+Nombre: ${nombre}
+Teléfono: ${telefono}
+Entrega: ${infoEntrega}
+Forma de pago: ${formaPago}
+
+*Detalle del pedido:*
+${listaTexto}
+
+${lineaDescuentoWA}*Total a pagar:* ${formatearMXN(total)}
+
+${notaPago}`;
+
+      const waUrl = `https://wa.me/52${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensajeWA)}`;
+      ultimoResumenWA = mensajeWA;
+      ultimoPedidoTicket = {
+        folio: generarFolio(),
+        fecha: new Date().toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' }),
+        nombre,
+        telefono,
+        tipoEntrega,
+        detalleEntrega: tipoEntrega === "Entrega personal" ? lugarPersonal : (tipoEntrega === "Envío por paquetería" ? direccion : ""),
+        formaPago,
+        items: carrito.map(i => ({ ...i })),
+        subtotal,
+        descuento,
+        cuponCodigo: (cuponAplicado && cuponAplicado.activo) ? cuponAplicado.codigo : "",
+        cuponPct: (cuponAplicado && cuponAplicado.activo) ? cuponAplicado.descuento : 0,
+        total
+      };
+      document.getElementById('whatsapp-confirm-btn').setAttribute('href', waUrl);
+      document.getElementById('whatsapp-group-btn').setAttribute('href', LINK_GRUPO_WA);
+
+      // Mostrar modal y cerrar drawer
+      cerrarCarrito();
+      const modal = document.getElementById('payment-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarModalPago() {
+      const modal = document.getElementById('payment-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // COPIAR CLABE Y RESUMEN
+    // =========================================================================
+    function copiarClabe() {
+      const label = document.getElementById('copy-clabe-label');
+      const confirmarCopia = () => {
+        label.textContent = "¡CLABE copiada!";
+        mostrarToast("¡CLABE copiada al portapapeles!");
+        setTimeout(() => { label.textContent = "Copiar CLABE"; }, 2200);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(CLABE_SPEI).then(confirmarCopia).catch(() => {
+          copiarFallback(CLABE_SPEI, confirmarCopia);
+        });
+      } else {
+        copiarFallback(CLABE_SPEI, confirmarCopia);
+      }
+    }
+
+    function copiarResumenPedido() {
+      if (!ultimoResumenWA) return;
+      const label = document.getElementById('copy-summary-label');
+      const confirmarCopia = () => {
+        label.textContent = "¡Resumen copiado!";
+        mostrarToast("¡Resumen copiado listo para pegar!");
+        setTimeout(() => { label.textContent = "Copiar resumen del pedido"; }, 2200);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ultimoResumenWA).then(confirmarCopia).catch(() => {
+          copiarFallback(ultimoResumenWA, confirmarCopia);
+        });
+      } else {
+        copiarFallback(ultimoResumenWA, confirmarCopia);
+      }
+    }
+
+    function copiarFallback(texto, callback) {
+      const input = document.createElement('textarea');
+      input.value = texto;
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand('copy');
+        if (callback) callback();
+      } catch (e) {
+        mostrarToast("No se pudo copiar automáticamente.");
+      }
+      document.body.removeChild(input);
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', async () => {
+      document.title = `${NOMBRE_TIENDA} | Cosméticos, Skincare & Accesorios`;
+      const brandHeader = document.getElementById('brand-name-header');
+      const brandFooter = document.getElementById('brand-name-footer');
+      const brandCopy = document.getElementById('brand-name-copy');
+      if (brandHeader) brandHeader.textContent = NOMBRE_TIENDA;
+      if (brandFooter) brandFooter.textContent = NOMBRE_TIENDA;
+      if (brandCopy) brandCopy.textContent = NOMBRE_TIENDA;
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+
+      // Cargar catálogo, cupones, banners y estado guardado
+      await cargarCatalogo();
+      await cargarCupones();
+      await cargarBanners();
+      cargarEstadoGuardado();
+      renderizarAnuncio();
+      renderizarBanners();
+      reiniciarAutoSlide();
+      inicializarSwipeBanners();
+      renderizarCarruselCategorias();
+      renderizarFiltros();
+      renderizarProductos();
+      actualizarCarritoUI();
+
+      // Controles de flechas del hero slider
+      document.getElementById('hero-prev-btn').addEventListener('click', () => irABanner(bannerActualIdx - 1));
+      document.getElementById('hero-next-btn').addEventListener('click', () => irABanner(bannerActualIdx + 1));
+
+      // Sincronizar buscador del encabezado con buscador del catálogo
+      const headerSearchInput = document.getElementById('header-search-input');
+      const catalogSearchInput = document.getElementById('search-input');
+      function actualizarBusqueda(valor, hacerScroll = false) {
+        textoBusqueda = valor;
+        if (headerSearchInput && headerSearchInput.value !== valor) headerSearchInput.value = valor;
+        if (catalogSearchInput && catalogSearchInput.value !== valor) catalogSearchInput.value = valor;
+        renderizarProductos();
+        if (hacerScroll && valor.trim().length >= 2) {
+          document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+      headerSearchInput.addEventListener('input', (e) => actualizarBusqueda(e.target.value, false));
+      headerSearchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      // Aplicar / quitar cupón directamente en el modal de pago
+      const modalCouponInput = document.getElementById('modal-coupon-input');
+      const modalCouponError = document.getElementById('modal-coupon-error-msg');
+      document.getElementById('modal-apply-coupon-btn').addEventListener('click', () => {
+        modalCouponError.classList.add('hidden');
+        const code = modalCouponInput.value.trim().toUpperCase();
+        if (!code) {
+          modalCouponError.textContent = "Escribe un código de descuento.";
+          modalCouponError.classList.remove('hidden');
+          return;
+        }
+        const encontrado = CUPONES.find(c => c.codigo.toUpperCase() === code);
+        if (!encontrado || !encontrado.activo) {
+          modalCouponError.textContent = "Este código no existe o no está activo hoy.";
+          modalCouponError.classList.remove('hidden');
+          return;
+        }
+        cuponAplicado = encontrado;
+        guardarCuponAplicado();
+        modalCouponInput.value = '';
+        actualizarCarritoUI();
+        abrirModalPago();
+        mostrarToast(`Código ${encontrado.codigo} aplicado (-${encontrado.descuento}%)`);
+      });
+      document.getElementById('modal-remove-coupon-btn').addEventListener('click', () => {
+        cuponAplicado = null;
+        guardarCuponAplicado();
+        modalCouponError.classList.add('hidden');
+        actualizarCarritoUI();
+        abrirModalPago();
+        mostrarToast("Código removido");
+      });
+
+      // Aplicar / quitar cupón en el carrito
+      const couponInput = document.getElementById('coupon-input');
+      const couponError = document.getElementById('coupon-error-msg');
+      document.getElementById('apply-coupon-btn').addEventListener('click', () => {
+        couponError.classList.add('hidden');
+        const code = couponInput.value.trim().toUpperCase();
+        if (!code) {
+          couponError.textContent = "Escribe un código de cupón.";
+          couponError.classList.remove('hidden');
+          return;
+        }
+        const encontrado = CUPONES.find(c => c.codigo.toUpperCase() === code);
+        if (!encontrado || !encontrado.activo) {
+          couponError.textContent = "Este cupón no existe o no está activo hoy.";
+          couponError.classList.remove('hidden');
+          return;
+        }
+        cuponAplicado = encontrado;
+        guardarCuponAplicado();
+        couponInput.value = '';
+        actualizarCarritoUI();
+        mostrarToast(`Cupón ${encontrado.codigo} aplicado (-${encontrado.descuento}%)`);
+      });
+      document.getElementById('remove-coupon-btn').addEventListener('click', () => {
+        cuponAplicado = null;
+        guardarCuponAplicado();
+        couponError.classList.add('hidden');
+        actualizarCarritoUI();
+        mostrarToast("Cupón removido");
+      });
+
+      // Buscador en vivo del catálogo
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        actualizarBusqueda(e.target.value, false);
+      });
+
+      // Eventos del carrito y modal
+      document.getElementById('open-cart-btn').addEventListener('click', abrirCarrito);
+      document.getElementById('close-cart-btn').addEventListener('click', cerrarCarrito);
+      document.getElementById('cart-overlay').addEventListener('click', cerrarCarrito);
+      document.getElementById('finalize-order-btn').addEventListener('click', abrirModalPago);
+      document.getElementById('close-modal-btn').addEventListener('click', cerrarModalPago);
+      document.getElementById('copy-clabe-btn').addEventListener('click', copiarClabe);
+      document.getElementById('copy-summary-btn').addEventListener('click', copiarResumenPedido);
+      document.getElementById('download-ticket-btn').addEventListener('click', descargarTicketCompra);
+      ['customer-name', 'customer-phone', 'customer-personal-location', 'customer-address'].forEach(id => {
+        document.getElementById(id).addEventListener('input', guardarCliente);
+      });
+
+      // Entrega y forma de pago
+      document.querySelectorAll('input[name="delivery-type"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          actualizarCamposEntrega();
+          guardarCliente();
+        });
+      });
+      document.querySelectorAll('input[name="payment-method"]').forEach(radio => {
+        radio.addEventListener('change', guardarCliente);
+      });
+
+      // Cerrar modal si hacen clic fuera de la tarjeta
+      document.getElementById('payment-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'payment-modal') cerrarModalPago();
+      });
+
+      // =====================================================================
+      // PANEL DE ADMINISTRADOR
+      // =====================================================================
+      const adminModal = document.getElementById('admin-modal');
+      const adminLoginView = document.getElementById('admin-login-view');
+      const adminPanelView = document.getElementById('admin-panel-view');
+      const adminPinInput = document.getElementById('admin-pin-input');
+      const adminLoginError = document.getElementById('admin-login-error');
+      const adminCategorySelect = document.getElementById('admin-prod-category');
+      const adminVariantsList = document.getElementById('admin-variants-list');
+
+      // Llenar selector de categorías del admin
+      adminCategorySelect.innerHTML = CATEGORIAS.map(c => `<option value="${c}">${c}</option>`).join('');
+
+      function crearFilaVariante(nombre = "", hex = "#c98b8d", usarColor = true) {
+        const row = document.createElement('div');
+        row.className = "variant-row flex items-center gap-2";
+        row.innerHTML = `
+          <input type="text" required placeholder="Ej. Rose Nude / Talla M / Vainilla" value="${nombre}" class="variant-name flex-1 px-3 py-1.5 text-xs rounded-xl border border-crema-200 bg-white focus:outline-none focus:ring-2 focus:ring-rosa-300" />
+          <label class="inline-flex items-center gap-1 text-[11px] text-neutral-600 shrink-0 cursor-pointer">
+            <input type="checkbox" class="variant-use-color accent-rosa-500" ${usarColor ? 'checked' : ''} />
+            Color
+          </label>
+          <input type="color" value="${hex}" class="variant-hex w-9 h-8 p-0.5 rounded-lg border border-crema-200 bg-white cursor-pointer ${usarColor ? '' : 'hidden'}" />
+          <button type="button" class="remove-variant-btn text-neutral-400 hover:text-red-500 text-sm font-bold px-1" title="Quitar variante">×</button>
+        `;
+        const checkbox = row.querySelector('.variant-use-color');
+        const colorInput = row.querySelector('.variant-hex');
+        checkbox.addEventListener('change', () => {
+          colorInput.classList.toggle('hidden', !checkbox.checked);
+        });
+        row.querySelector('.remove-variant-btn').addEventListener('click', () => {
+          if (adminVariantsList.querySelectorAll('.variant-row').length > 1) {
+            row.remove();
+          } else {
+            mostrarToast("Debe haber al menos una variante");
+          }
+        });
+        adminVariantsList.appendChild(row);
+      }
+
+      function reiniciarVariantesForm() {
+        adminVariantsList.innerHTML = '';
+        crearFilaVariante();
+      }
+      reiniciarVariantesForm();
+
+      document.getElementById('admin-add-variant-btn').addEventListener('click', () => {
+        crearFilaVariante();
+      });
+
+      document.getElementById('admin-prod-img-file').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          document.getElementById('admin-prod-img').value = `${CARPETA_FOTOS}/${file.name}`;
+        }
+      });
+
+      function abrirAdminModal() {
+        adminLoginError.classList.add('hidden');
+        adminPinInput.value = '';
+        if (esAdmin) {
+          adminLoginView.classList.add('hidden');
+          adminPanelView.classList.remove('hidden');
+          renderizarListaAdmin();
+          renderizarCuponesAdmin();
+          renderizarBannersAdmin();
+        } else {
+          adminLoginView.classList.remove('hidden');
+          adminPanelView.classList.add('hidden');
+        }
+        adminModal.classList.remove('hidden');
+        adminModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function cerrarAdminModal() {
+        adminModal.classList.add('hidden');
+        adminModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function renderizarListaAdmin() {
+        const countEl = document.getElementById('admin-products-count');
+        const listEl = document.getElementById('admin-products-list');
+        countEl.textContent = PRODUCTOS.length;
+        listEl.innerHTML = PRODUCTOS.map(p => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${p.agotado ? 'border-amber-300 bg-amber-50/70' : 'border-crema-200 bg-white'}">
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-neutral-900 truncate flex items-center gap-1.5">
+                <span class="truncate">${p.nombre}</span>
+                ${p.agotado ? '<span class="shrink-0 text-[10px] font-bold bg-neutral-900 text-white px-1.5 py-0.5 rounded-full">Agotado</span>' : ''}
+              </p>
+              <p class="text-[11px] text-neutral-500">${p.categoria} · $${p.precio} MXN</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onclick="toggleAgotadoAdmin(${p.id})"
+                class="text-[11px] font-semibold px-2.5 py-1 rounded-full transition ${p.agotado ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200'}"
+              >
+                ${p.agotado ? 'Disponible' : 'Agotado'}
+              </button>
+              <button type="button" onclick="eliminarProductoAdmin(${p.id})" class="text-[11px] font-semibold text-red-600 hover:underline px-1.5 py-1">Eliminar</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      window.toggleAgotadoAdmin = function(id) {
+        if (!esAdmin) return;
+        const prod = PRODUCTOS.find(p => p.id === id);
+        if (!prod) return;
+        prod.agotado = !prod.agotado;
+        guardarCatalogoDraft();
+        renderizarProductos();
+        renderizarListaAdmin();
+        mostrarToast(prod.agotado ? `Marcado como agotado: ${prod.nombre}` : `Disponible de nuevo: ${prod.nombre}`);
+      };
+
+      window.eliminarProductoAdmin = function(id) {
+        const idx = PRODUCTOS.findIndex(p => p.id === id);
+        if (idx === -1) return;
+        PRODUCTOS.splice(idx, 1);
+        delete tonosSeleccionados[id];
+        guardarCatalogoDraft();
+        renderizarProductos();
+        renderizarListaAdmin();
+        mostrarToast("Producto eliminado del catálogo");
+      };
+
+      document.getElementById('open-admin-btn').addEventListener('click', abrirAdminModal);
+      document.getElementById('close-admin-btn').addEventListener('click', cerrarAdminModal);
+      adminModal.addEventListener('click', (e) => {
+        if (e.target.id === 'admin-modal') cerrarAdminModal();
+      });
+
+      function renderizarCuponesAdmin() {
+        const listEl = document.getElementById('admin-coupons-list');
+        if (!listEl) return;
+        listEl.innerHTML = CUPONES.map((c, idx) => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${c.activo ? 'border-emerald-300 bg-emerald-50/70' : 'border-crema-200 bg-white'}">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-mono text-xs font-bold text-neutral-900">${c.codigo}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.activo ? 'bg-emerald-600 text-white' : 'bg-rosa-100 text-rosa-500'}">
+                  ${c.descuento}% OFF
+                </span>
+              </div>
+              <p class="text-[11px] text-neutral-500 truncate">${c.evento}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onclick="copiarCuponParaWA(${idx})"
+                class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rosa-50 text-rosa-500 border border-rosa-200 hover:bg-rosa-100 transition"
+                title="Copiar mensaje para pegar en tu grupo de WhatsApp"
+              >
+                Copiar WA
+              </button>
+              <button
+                type="button"
+                onclick="toggleCuponAdmin(${idx})"
+                class="px-3 py-1 rounded-full text-[11px] font-semibold transition ${c.activo ? 'bg-red-50 text-red-600 border border-red-200 hover:bg-red-100' : 'bg-emerald-600 text-white hover:bg-emerald-700'}"
+              >
+                ${c.activo ? 'Desactivar' : 'Activar'}
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      window.copiarCuponParaWA = function(idx) {
+        const c = CUPONES[idx];
+        if (!c) return;
+        const msg = `¡Cupón especial en *Aura Felino*! ✨\nUsa el código *${c.codigo}* en la sección de pagar y obtén *${c.descuento}% de descuento* (${c.evento}). 💕`;
+        const ok = () => mostrarToast(`Mensaje copiado: ${c.codigo}`);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(ok).catch(() => copiarFallback(msg, ok));
+        } else {
+          copiarFallback(msg, ok);
+        }
+      };
+
+      window.toggleCuponAdmin = function(idx) {
+        if (!esAdmin || !CUPONES[idx]) return;
+        CUPONES[idx].activo = !CUPONES[idx].activo;
+        if (!CUPONES[idx].activo && cuponAplicado && cuponAplicado.codigo === CUPONES[idx].codigo) {
+          cuponAplicado = null;
+          guardarCuponAplicado();
+          actualizarCarritoUI();
+        }
+        guardarCupones();
+        renderizarCuponesAdmin();
+        mostrarToast(
+          CUPONES[idx].activo
+            ? `Cupón ${CUPONES[idx].codigo} ACTIVADO (${CUPONES[idx].descuento}%)`
+            : `Cupón ${CUPONES[idx].codigo} desactivado`
+        );
+      };
+
+      document.getElementById('admin-reroll-coupons-btn').addEventListener('click', () => {
+        if (!esAdmin) return;
+        CUPONES.forEach(c => {
+          c.descuento = obtenerDescuentoAleatorio();
+        });
+        if (cuponAplicado) {
+          const actualizado = CUPONES.find(c => c.codigo === cuponAplicado.codigo && c.activo);
+          cuponAplicado = actualizado || null;
+          guardarCuponAplicado();
+          actualizarCarritoUI();
+        }
+        guardarCupones();
+        renderizarCuponesAdmin();
+        mostrarToast("Porcentajes actualizados (20%–30%)");
+      });
+
+      document.getElementById('admin-export-coupons-btn').addEventListener('click', () => {
+        const jsonStr = JSON.stringify(CUPONES, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cupones.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        mostrarToast("¡cupones.json descargado!");
+      });
+
+      // =====================================================================
+      // GESTOR DE ANUNCIO SUPERIOR Y BANNERS EN ADMIN
+      // =====================================================================
+      const adminAnnouncementInput = document.getElementById('admin-announcement-input');
+      const adminBannerForm = document.getElementById('admin-banner-form');
+      const adminBannerEditId = document.getElementById('admin-banner-edit-id');
+      const adminBannerFormTitle = document.getElementById('admin-banner-form-title');
+      const adminBannerCancelEdit = document.getElementById('admin-banner-cancel-edit');
+      const adminBannerSubmitBtn = document.getElementById('admin-banner-submit-btn');
+
+      function renderizarBannersAdmin() {
+        if (adminAnnouncementInput) adminAnnouncementInput.value = ANUNCIO_ACTUAL;
+        const listEl = document.getElementById('admin-banners-list');
+        if (!listEl) return;
+        listEl.innerHTML = BANNERS.map(b => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-crema-200 bg-white">
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-neutral-900 truncate">${b.titulo}</p>
+              <p class="text-[11px] text-neutral-500 truncate">${b.etiqueta || 'Banner'} · ${b.enlace || '#catalogo'}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="editarBannerAdmin(${b.id})" class="text-[11px] font-semibold text-dorado-600 hover:underline">Editar</button>
+              <button type="button" onclick="eliminarBannerAdmin(${b.id})" class="text-[11px] font-semibold text-red-600 hover:underline">Eliminar</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function limpiarFormBanner() {
+        adminBannerForm.reset();
+        adminBannerEditId.value = '';
+        adminBannerFormTitle.textContent = 'Agregar nuevo banner';
+        adminBannerSubmitBtn.textContent = '+ Agregar banner';
+        adminBannerCancelEdit.classList.add('hidden');
+      }
+
+      window.editarBannerAdmin = function(id) {
+        const b = BANNERS.find(item => item.id === id);
+        if (!b) return;
+        adminBannerEditId.value = String(b.id);
+        document.getElementById('admin-banner-badge').value = b.etiqueta || '';
+        document.getElementById('admin-banner-gradient').value = b.gradiente || 'from-rosa-100 via-rosa-50 to-crema-100';
+        document.getElementById('admin-banner-title').value = b.titulo || '';
+        document.getElementById('admin-banner-subtitle').value = b.subtitulo || '';
+        document.getElementById('admin-banner-btn-text').value = b.botonTexto || '';
+        document.getElementById('admin-banner-link').value = b.enlace || '#catalogo';
+        document.getElementById('admin-banner-img').value = b.imagen || '';
+        adminBannerFormTitle.textContent = 'Editando banner';
+        adminBannerSubmitBtn.textContent = 'Guardar cambios del banner';
+        adminBannerCancelEdit.classList.remove('hidden');
+        adminBannerForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+
+      window.eliminarBannerAdmin = function(id) {
+        if (BANNERS.length <= 1) {
+          mostrarToast("Debe quedar al menos un banner activo");
+          return;
+        }
+        BANNERS = BANNERS.filter(item => item.id !== id);
+        guardarBanners();
+        renderizarBanners();
+        renderizarBannersAdmin();
+        reiniciarAutoSlide();
+        mostrarToast("Banner eliminado");
+      };
+
+      adminBannerCancelEdit.addEventListener('click', limpiarFormBanner);
+
+      document.getElementById('admin-save-announcement-btn').addEventListener('click', () => {
+        if (!esAdmin) return;
+        const nuevoTexto = adminAnnouncementInput.value.trim();
+        if (!nuevoTexto) return;
+        ANUNCIO_ACTUAL = nuevoTexto;
+        guardarBanners();
+        renderizarAnuncio();
+        mostrarToast("Barra de anuncios actualizada");
+      });
+
+      document.getElementById('admin-banner-img-file').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          document.getElementById('admin-banner-img').value = `${CARPETA_FOTOS}/${file.name}`;
+        }
+      });
+
+      adminBannerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!esAdmin) return;
+        const editId = adminBannerEditId.value;
+        const titulo = document.getElementById('admin-banner-title').value.trim();
+        if (!titulo) return;
+        const etiqueta = document.getElementById('admin-banner-badge').value.trim();
+        const gradiente = document.getElementById('admin-banner-gradient').value;
+        const subtitulo = document.getElementById('admin-banner-subtitle').value.trim();
+        const botonTexto = document.getElementById('admin-banner-btn-text').value.trim() || 'Ver más';
+        const enlace = document.getElementById('admin-banner-link').value.trim() || '#catalogo';
+        let imagen = document.getElementById('admin-banner-img').value.trim();
+        if (imagen && !imagen.includes('/') && !imagen.startsWith('http') && !imagen.startsWith('data:')) {
+          imagen = `${CARPETA_FOTOS}/${imagen}`;
+        }
+
+        if (editId) {
+          const idx = BANNERS.findIndex(item => String(item.id) === editId);
+          if (idx !== -1) {
+            BANNERS[idx] = { ...BANNERS[idx], etiqueta, gradiente, titulo, subtitulo, botonTexto, enlace, imagen };
+            mostrarToast("Banner actualizado");
+          }
+        } else {
+          BANNERS.push({
+            id: Date.now(),
+            etiqueta,
+            gradiente,
+            titulo,
+            subtitulo,
+            botonTexto,
+            enlace,
+            imagen,
+            productoImagen: "fotos de productos/producto1.jpg"
+          });
+          mostrarToast("Nuevo banner agregado");
+        }
+
+        guardarBanners();
+        renderizarBanners();
+        renderizarBannersAdmin();
+        reiniciarAutoSlide();
+        limpiarFormBanner();
+      });
+
+      document.getElementById('admin-export-banners-btn').addEventListener('click', () => {
+        const jsonStr = JSON.stringify({ anuncio: ANUNCIO_ACTUAL, banners: BANNERS }, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'banners.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        mostrarToast("¡banners.json descargado!");
+      });
+
+      function intentarLoginAdmin() {
+        if (adminPinInput.value.trim() === ADMIN_PIN) {
+          esAdmin = true;
+          adminLoginError.classList.add('hidden');
+          adminLoginView.classList.add('hidden');
+          adminPanelView.classList.remove('hidden');
+          renderizarListaAdmin();
+          renderizarCuponesAdmin();
+          renderizarBannersAdmin();
+          mostrarToast("Bienvenido, administrador");
+        } else {
+          adminLoginError.textContent = "PIN incorrecto.";
+          adminLoginError.classList.remove('hidden');
+        }
+      }
+
+      document.getElementById('admin-login-btn').addEventListener('click', intentarLoginAdmin);
+      adminPinInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          intentarLoginAdmin();
+        }
+      });
+
+      document.getElementById('admin-logout-btn').addEventListener('click', () => {
+        esAdmin = false;
+        adminPanelView.classList.add('hidden');
+        adminLoginView.classList.remove('hidden');
+        mostrarToast("Sesión de administrador cerrada");
+      });
+
+      document.getElementById('admin-add-product-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!esAdmin) return;
+        const nombre = document.getElementById('admin-prod-name').value.trim();
+        const categoria = adminCategorySelect.value;
+        const precio = parseFloat(document.getElementById('admin-prod-price').value);
+        const descripcion = document.getElementById('admin-prod-desc').value.trim();
+        let imagen = document.getElementById('admin-prod-img').value.trim();
+
+        if (!imagen) {
+          imagen = `${CARPETA_FOTOS}/producto-nuevo.jpg`;
+        } else if (!imagen.includes('/') && !imagen.startsWith('http') && !imagen.startsWith('data:')) {
+          imagen = `${CARPETA_FOTOS}/${imagen}`;
+        }
+
+        const tonos = [];
+        adminVariantsList.querySelectorAll('.variant-row').forEach(row => {
+          const vName = row.querySelector('.variant-name').value.trim();
+          const useColor = row.querySelector('.variant-use-color').checked;
+          const vHex = row.querySelector('.variant-hex').value;
+          if (vName) {
+            tonos.push(useColor ? { nombre: vName, hex: vHex } : { nombre: vName, hex: null });
+          }
+        });
+
+        if (!nombre || !precio || !descripcion || tonos.length === 0) {
+          mostrarToast("Completa todos los campos obligatorios");
+          return;
+        }
+
+        const nuevoId = Date.now();
+        PRODUCTOS.push({
+          id: nuevoId,
+          nombre,
+          categoria,
+          precio,
+          descripcion,
+          imagen,
+          tonos
+        });
+        tonosSeleccionados[nuevoId] = 0;
+
+        guardarCatalogoDraft();
+        renderizarProductos();
+        renderizarListaAdmin();
+        e.target.reset();
+        reiniciarVariantesForm();
+        mostrarToast(`Producto agregado: ${nombre}`);
+      });
+
+      // Descargar productos.json para subir a GitHub Pages
+      document.getElementById('admin-export-json-btn').addEventListener('click', () => {
+        const jsonStr = JSON.stringify(PRODUCTOS, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'productos.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        mostrarToast("¡productos.json descargado!");
+      });
+
+      // Recargar catálogo base desde productos.json / PRODUCTOS_BASE
+      document.getElementById('admin-reset-catalog-btn').addEventListener('click', async () => {
+        localStorage.removeItem(STORAGE_CATALOG_KEY);
+        PRODUCTOS = [...PRODUCTOS_BASE];
+        await cargarCatalogo();
+        reiniciarTonosSeleccionados();
+        renderizarProductos();
+        renderizarListaAdmin();
+        mostrarToast("Catálogo recargado");
+      });
+    });
+  </script>
+</body>
+</html>

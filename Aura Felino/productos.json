@@ -1,0 +1,218 @@
+[
+  {
+    "id": 101,
+    "nombre": "Gel Black Cherry Merlot",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: cereza negra madura, frambuesa dulce y un toque sofisticado de merlot.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.27.38.jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#d96ab2" }]
+  },
+  {
+    "id": 102,
+    "nombre": "Gel In the Stars",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: flor de estrella, sándalo, tangelo azucarado, agarwood blanco y ámbar radiante.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.37.50.jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#e8c882" }]
+  },
+  {
+    "id": 103,
+    "nombre": "Gel Mahogany Teakwood",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: caoba intensa, madera de teca negra, roble oscuro y un toque fresco de lavanda.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.37.51.jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#7f8da3" }]
+  },
+  {
+    "id": 104,
+    "nombre": "Gel Pink Peach Blossom",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: durazno jugoso, flor de magnolia y pétalos de peonía fresca.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.37.51 (1).jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#f0857e" }]
+  },
+  {
+    "id": 105,
+    "nombre": "Gel A Thousand Wishes",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: prosecco rosado, membrillo brillante, peonías cristalinas, ámbar dorado y amaretto.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.37.51 (2).jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#b4559a" }]
+  },
+  {
+    "id": 106,
+    "nombre": "Gel Eucalyptus + Spearmint",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac Aromatherapy 29 ml. Aroma: aceite esencial de eucalipto aclarante y hierbabuena refrescante.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.37.52.jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#7db89b" }]
+  },
+  {
+    "id": 107,
+    "nombre": "Gel Snowy Peach Berry",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: durazno dulce nevado, arándanos agrios y flores frescas de invierno.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.37.52 (1).jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#c8866b" }]
+  },
+  {
+    "id": 108,
+    "nombre": "Gel Fresh Rainfall",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: lluvia fresca de otoño, hojas de cítricos, bambú y aire limpio.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.37.52 (2).jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#7b93ba" }]
+  },
+  {
+    "id": 109,
+    "nombre": "Gel Strawberry Snowflakes",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: fresas jugosas, crema batida dulce y bergamota helada.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.37.52 (3).jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#e8789e" }]
+  },
+  {
+    "id": 110,
+    "nombre": "Gel Fresh Sparkling Snow",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: pera helada, melón dulce, manzana de invierno y almizcle suave.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.39.56.jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#7fb1d3" }]
+  },
+  {
+    "id": 111,
+    "nombre": "Gel Midnight Rouge",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: frambuesa oscura, rosas aterciopeladas, vainilla cálida y almizcle sensual.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.39.56 (1).jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#7f3348" }]
+  },
+  {
+    "id": 112,
+    "nombre": "Gel Chilled Lemon Frost",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: ralladura de limón helado, menta fresca y azúcar cristalizada.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.39.56 (2).jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#d9bd68" }]
+  },
+  {
+    "id": 113,
+    "nombre": "Gel Jack Skellington",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac edición especial 29 ml. Aroma: frutos oscuros misteriosos, bergamota y madera de cedro suave.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.48.jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#2b2b2b" }]
+  },
+  {
+    "id": 114,
+    "nombre": "Gel Pumpkin Apple",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: manzana roja Delicious, calabaza otoñal, clavo fresco y canela cálida.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.48 (1).jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#b83531" }]
+  },
+  {
+    "id": 115,
+    "nombre": "Gel Cotton Candy Cobwebs",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: algodón de azúcar hilado, bayas azules dulces y vainilla cremosa.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.49.jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#6c86c9" }]
+  },
+  {
+    "id": 116,
+    "nombre": "Gel Frozen Lake",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: hojas de lavanda helada, eucalipto fresco y bayas de enebro.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.49 (1).jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#4f6fd4" }]
+  },
+  {
+    "id": 117,
+    "nombre": "Gel Japanese Cherry Blossom",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: flor de cerezo japonesa, pera asiática, pétalos de mimosa y sándalo dulce.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.49 (2).jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#b32436" }]
+  },
+  {
+    "id": 118,
+    "nombre": "Gel Bright Christmas Morning",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: bayas rojas maduras, naranja sanguina brillante y manzana crujiente.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.49 (3).jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#e87e9e" }]
+  },
+  {
+    "id": 119,
+    "nombre": "Gel Iced Lemon Pound Cake",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: glaseado dulce de limón, pastel de mantequilla recién horneado y vainilla.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.49 (4).jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#f2ca4b" }]
+  },
+  {
+    "id": 120,
+    "nombre": "Gel White Pumpkin",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: calabaza blanca especiada, canela otoñal, clavo dulce y caramelo suave.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.50 (2).jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#d978a1" }]
+  },
+  {
+    "id": 121,
+    "nombre": "Gel Honeycrisp Hayride",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: manzana Honeycrisp dulce, especias de otoño y aire fresco del campo.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.50 (3).jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#d99d2b" }]
+  },
+  {
+    "id": 122,
+    "nombre": "Gel Gummi Snacks",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: gomitas frutales dulces, manzana verde ácida y notas azucaradas.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.50 (4).jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#6cb33d" }]
+  },
+  {
+    "id": 123,
+    "nombre": "Gel Chilled Lemon Frost",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: ralladura de limón helado, menta fresca y azúcar cristalizada.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.50.jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#d9bd68" }]
+  },
+  {
+    "id": 124,
+    "nombre": "Gel Midnight Rouge",
+    "categoria": "Geles",
+    "precio": 60,
+    "descripcion": "Gel antibacterial PocketBac 29 ml. Aroma: frambuesa oscura, rosas aterciopeladas, vainilla cálida y almizcle sensual.",
+    "imagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.50 (1).jpeg",
+    "tonos": [{ "nombre": "29 ml", "hex": "#7f3348" }]
+  }
+]

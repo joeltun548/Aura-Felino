@@ -1,0 +1,49 @@
+{
+  "anuncio": "Mayoreo a partir de $500 MXN ✦ Envíos a todo México",
+  "banners": [
+    {
+      "id": 1,
+      "etiqueta": "Comunidad Aura Felino",
+      "titulo": "Únete a nuestro grupo de WhatsApp",
+      "subtitulo": "Recibe antes que nadie los lanzamientos, promociones flash y cupones exclusivos de Aura Felino.",
+      "botonTexto": "Unirme al grupo",
+      "enlace": "https://chat.whatsapp.com/B8P0wTmiAgREbhB9l7poZ2?s=cl&p=a&iam=2",
+      "imagen": "",
+      "productoImagen": "Logo.jpeg",
+      "gradiente": "from-emerald-50 via-crema-50 to-rosa-100"
+    },
+    {
+      "id": 2,
+      "etiqueta": "Geles PocketBac",
+      "titulo": "Nuevos Aromas en Geles Antibacteriales",
+      "subtitulo": "24 geles PocketBac de 29 ml a solo $60 MXN cada uno. Elige tu aroma favorito.",
+      "botonTexto": "Ver geles",
+      "enlace": "#catalogo",
+      "imagen": "",
+      "productoImagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.27.38.jpeg",
+      "gradiente": "from-rosa-100 via-rosa-50 to-crema-100"
+    },
+    {
+      "id": 3,
+      "etiqueta": "Mayoreo $500 MXN",
+      "titulo": "Precios de mayoreo desde $500 MXN",
+      "subtitulo": "Arma tu pedido mínimo de $500 MXN y aprovecha nuestros cupones especiales en días seleccionados.",
+      "botonTexto": "Explorar catálogo",
+      "enlace": "#catalogo",
+      "imagen": "",
+      "productoImagen": "fotos de productos/WhatsApp Image 2026-12-29 at 19.37.51 (2).jpeg",
+      "gradiente": "from-amber-50 via-crema-50 to-rosa-50"
+    },
+    {
+      "id": 4,
+      "etiqueta": "Compra fácil",
+      "titulo": "Envíos a todo México desde Xocempich",
+      "subtitulo": "Paga sin comisiones por transferencia SPEI, Mercado Pago o efectivo en tienda.",
+      "botonTexto": "Cómo comprar",
+      "enlace": "#como-comprar",
+      "imagen": "",
+      "productoImagen": "fotos de productos/WhatsApp Image 2026-12-29 at 21.10.49 (2).jpeg",
+      "gradiente": "from-rosa-50 via-purple-50 to-crema-100"
+    }
+  ]
+}
